@@ -1140,6 +1140,12 @@ class Leaky_Paywall_Settings
 				</div>
 			<?php } ?>
 
+			<?php if ( isset( $_GET['lp_connect_refused'] ) ) { ?>
+				<div class="notice notice-warning is-dismissible">
+					<p><?php esc_html_e( 'Stripe was not connected because this site already accepts payments with your own Stripe keys. Your keys have not been changed.', 'leaky-paywall' ); ?></p>
+				</div>
+			<?php } ?>
+
 			<?php do_action('leaky_paywall_before_payments_settings'); ?>
 
 			<h2><?php esc_html_e('Payment Gateway Settings', 'leaky-paywall'); ?></h2>
@@ -1219,8 +1225,7 @@ class Leaky_Paywall_Settings
 					ob_start();
 
 					$has_connected_account = ! empty( $settings['connected_account_id'] );
-					$has_manual_live_keys  = ! $has_connected_account
-						&& ( ! empty( $settings['live_secret_key'] ) || ! empty( $settings['live_publishable_key'] ) );
+					$has_manual_live_keys  = leaky_paywall_has_own_live_stripe_keys( $settings );
 
 					// Show Connect row when: account is connected, or no live keys at all (new setup)
 					$show_connect_row    = $has_connected_account || ! $has_manual_live_keys;
@@ -1287,7 +1292,7 @@ class Leaky_Paywall_Settings
 
 											leaky_paywall_log_error($th->getMessage(), 'leaky paywall connected account retrieve error - ' . $settings['connected_account_id']);
 
-											echo '<div class="notice inline notice-error"><p>' . esc_html( $settings['connected_account_id'] ) . ' ' . esc_html__( 'You do not have access to the account, or it does not exist.', 'leaky-paywall' ) . '<br><a href="' . esc_url( $this->get_connect_url() ) . '">' . esc_html__( 'Connect with Stripe', 'leaky-paywall' ) . '</a></p></div>';
+											echo '<div class="notice inline notice-error"><p>' . esc_html( $settings['connected_account_id'] ) . ' ' . esc_html__( 'You do not have access to the account, or it does not exist.', 'leaky-paywall' ) . '<br><a href="' . esc_url( $this->get_connect_url() ) . '">' . esc_html__( 'Connect with Stripe', 'leaky-paywall' ) . '</a> |' . $disconnect_link . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $disconnect_link is built from escaped parts above; wp_kses would strip its confirm().
 										}
 									}
 								} else {
@@ -1727,6 +1732,7 @@ The %sitename% Team';
 				'payment_gateway'                       => array('stripe'),
 				'test_mode'                             => 'off',
 				'connected_account_id'                  => '',
+				'connect_publishable_key'               => '',
 				'lp_app_api_key'                        => '',
 				'live_secret_key'                       => '',
 				'live_publishable_key'                  => '',

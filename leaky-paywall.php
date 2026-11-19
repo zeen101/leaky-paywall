@@ -175,7 +175,11 @@ add_action( 'plugins_loaded', 'leaky_paywall_plugins_loaded', 4815162342 ); // w
  * @since 4.23.0
  */
 function leaky_paywall_activate() {
-	update_option( 'leaky_paywall_onboarding_redirect', 1 );
+	// Only a fresh install goes through setup. Reactivating or reinstalling a
+	// configured site would offer it Connect and other first-run steps again.
+	if ( false === get_option( 'issuem-leaky-paywall' ) ) {
+		update_option( 'leaky_paywall_onboarding_redirect', 1 );
+	}
 
 	update_option( 'leaky_paywall_onboarding_install_time', time() );
 

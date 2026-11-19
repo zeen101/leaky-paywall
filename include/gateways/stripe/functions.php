@@ -201,6 +201,27 @@ function leaky_paywall_get_stripe_secret_key() {
 	return $secret_key;
 }
 
+/**
+ * Whether the site takes live payments with its own Stripe keys rather than Connect.
+ *
+ * True when live keys are saved and no Connect account is. Such a site must never
+ * be offered Connect: completing it replaces the publisher's keys with the platform's.
+ *
+ * @param array|null $settings Leaky Paywall settings; loaded when omitted.
+ * @return bool
+ */
+function leaky_paywall_has_own_live_stripe_keys( $settings = null ) {
+	if ( null === $settings ) {
+		$settings = get_leaky_paywall_settings();
+	}
+
+	if ( ! empty( $settings['connected_account_id'] ) ) {
+		return false;
+	}
+
+	return ! empty( $settings['live_secret_key'] ) || ! empty( $settings['live_publishable_key'] );
+}
+
 
 add_action( 'wp_ajax_nopriv_leaky_paywall_process_apple_pay', 'leaky_paywall_process_apple_pay' );
 add_action( 'wp_ajax_leaky_paywall_process_apple_pay', 'leaky_paywall_process_apple_pay' );
@@ -2473,6 +2494,15 @@ function leaky_paywall_connect_maybe_process_return()
 		wp_die(esc_html__('Invalid account id.', 'leaky-paywall'), 400);
 	}
 
+	// Never let Connect replace a publisher's own live keys, whatever link got
+	// them here (a stale settings page, the setup wizard, a saved URL).
+	if ( leaky_paywall_has_own_live_stripe_keys( $settings ) ) {
+		delete_transient( 'lp_connect_state_' . get_current_user_id() );
+		leaky_paywall_log_error( $connected_account_id, 'stripe connect refused - site already has its own live keys' );
+		wp_safe_redirect( admin_url( 'admin.php?page=leaky-paywall-settings&tab=payments&lp_connect_refused=1' ) );
+		exit;
+	}
+
 	$settings['connected_account_id'] = $connected_account_id;
 
 	$onboarding_completed = true;
@@ -2510,6 +2540,9 @@ function leaky_paywall_connect_maybe_process_return()
 
 		if ( isset( $data->public_key ) ) {
 			$settings['live_publishable_key'] = $data->public_key;
+			// Remember which keys Connect installed, so Disconnect can tell them
+			// apart from the publisher's own.
+			$settings['connect_publishable_key'] = $data->public_key;
 		}
 
 		if ( isset( $data->secret_key ) ) {
@@ -3255,9 +3288,23 @@ function leaky_paywall_stripe_disconnect() {
 
 	$settings = get_leaky_paywall_settings();
 
-	$settings['connected_account_id'] = '';
-	$settings['live_secret_key'] = '';
-	$settings['live_publishable_key'] = '';
+	// Clear the live keys only when Connect installed them: those are the
+	// platform's keys, and left in place they would charge the platform account.
+	// Keys that differ from what Connect installed are the publisher's own, put
+	// back after connecting, and are kept. Sites connected before Connect
+	// recorded its key have no record, so their keys are cleared as before.
+	$connect_key       = isset( $settings['connect_publishable_key'] ) ? $settings['connect_publishable_key'] : '';
+	$current_key       = isset( $settings['live_publishable_key'] ) ? $settings['live_publishable_key'] : '';
+	$keys_from_connect = '' === $connect_key || $current_key === $connect_key;
+
+	$settings['connected_account_id']           = '';
+	$settings['connected_account_display_name'] = '';
+	$settings['connect_publishable_key']        = '';
+
+	if ( $keys_from_connect ) {
+		$settings['live_secret_key']      = '';
+		$settings['live_publishable_key'] = '';
+	}
 
 	update_leaky_paywall_settings( $settings );
 
