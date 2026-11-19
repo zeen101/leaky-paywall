@@ -36,6 +36,12 @@ class Leaky_Paywall_Payment_Gateway_PayPal extends Leaky_Paywall_Payment_Gateway
 	 */
 	protected $signature;
 
+	/**
+	 * The lp_transaction post created for this checkout, used to build a unique invoice ID.
+	 *
+	 * @var int
+	 */
+	protected $transaction_id = 0;
 
 	/**
 	 * Get things going
@@ -142,7 +148,7 @@ class Leaky_Paywall_Payment_Gateway_PayPal extends Leaky_Paywall_Payment_Gateway
 			return;
 		}
 
-		$this->save_data_to_transaction();
+		$this->transaction_id = (int) $this->save_data_to_transaction();
 
 		// https://developer.paypal.com/docs/classic/paypal-payments-standard/integration-guide/Appx_websitestandard_htmlvariables/ .
 		$settings       = get_leaky_paywall_settings();
@@ -176,6 +182,11 @@ class Leaky_Paywall_Payment_Gateway_PayPal extends Leaky_Paywall_Payment_Gateway
 
 		$level = get_leaky_paywall_subscription_level( $this->level_id );
 
+		// PayPal can refuse a reused invoice ID ("block multiple payments per invoice"),
+		// so it must be unique. The transaction ID is unique on this site; the random
+		// suffix covers sites that share one PayPal account.
+		$invoice = 'LP-' . $this->level_id . '-' . $this->transaction_id . '-' . wp_generate_password( 6, false );
+
 		$args = array(
 			'cmd'           => '_xclick',
 			'business'      => $paypal_account,
@@ -190,7 +201,7 @@ class Leaky_Paywall_Payment_Gateway_PayPal extends Leaky_Paywall_Payment_Gateway
 			'image_url'     => esc_url_raw( $settings['paypal_image_url'] ),
 			'paymentaction' => 'sale',
 			'bn'            => 'LeakyPaywall_AddToCart_WPS_US',
-			'invoice'       => 'LP-' . $this->level_id . '-' . wp_rand( 99, 999 ),
+			'invoice'       => $invoice,
 			'custom'        => $this->email,
 			'notify_url'    => esc_url_raw( add_query_arg( 'listener', 'IPN', get_site_url() . '/' ) ),
 			'first_name'    => $this->first_name,
