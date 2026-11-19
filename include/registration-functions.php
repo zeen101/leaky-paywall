@@ -775,12 +775,14 @@ function leaky_paywall_process_user_registration_validation() {
 		wp_send_json( $return );
 	}
 
+	// No setup_future_usage: a one-time purchase never charges the card again,
+	// and saving it makes Stripe show "allow ... to charge your card for future
+	// payments" in the Payment Element.
 	$intent_args = apply_filters(
 		'leaky_paywall_payment_intent_args',
 		array(
 			'amount'             => $stripe_price,
 			'currency'           => leaky_paywall_get_currency(),
-			'setup_future_usage' => 'off_session',
 			'customer'           => $cu->id,
 			'description'        => $level['label'],
 			'receipt_email'		 => $user['email']

@@ -249,12 +249,12 @@ function leaky_paywall_process_apple_pay() {
 
 	$stripe = leaky_paywall_initialize_stripe_api();
 
-	// one time
+	// one time. No setup_future_usage: the card is never charged again, and
+	// saving it adds Stripe's "future payments" mandate text to the form.
 	$data = apply_filters('leaky_paywall_stripe_payment_intent_args', array(
 		'amount'   => leaky_paywall_get_stripe_amount($level['price']),
 		'currency' => strtolower(leaky_paywall_get_currency()),
 		'receipt_email' => $email,
-		'setup_future_usage' => 'off_session',
 	));
 
 	if ( $cus_id ) {
