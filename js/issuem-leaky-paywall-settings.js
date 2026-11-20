@@ -285,6 +285,10 @@ $leaky_paywall_settings(document).ready(function ($) {
     }
   });
 
+  $("#enable_account_upgrade_prompt").on("change", function () {
+    $(".account-upgrade-prompt-fields").toggleClass("hide-setting", !$(this).is(":checked"));
+  });
+
   // Toggle email enabled/disabled from list table
   $(".lp-toggle-email").on("click", function () {
     var $btn = $(this);

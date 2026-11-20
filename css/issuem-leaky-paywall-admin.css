@@ -344,6 +344,10 @@ span.delete-post-type-row {
   display: none;
 }
 
+.account-upgrade-prompt-fields.hide-setting {
+  display: none;
+}
+
 #leaky_paywall_subscription_level_options #add-subscription-row {
   margin-bottom: 20px;
 }

@@ -6685,11 +6685,15 @@ function leaky_paywall_get_upgrade_prompt_text( $key ) {
  */
 function leaky_paywall_upgrade_prompt( $user = null ) {
 
-	if ( ! leaky_paywall_subscriber_is_free( $user ) || ! leaky_paywall_has_purchasable_level() ) {
+	$settings = get_leaky_paywall_settings();
+
+	if ( isset( $settings['enable_account_upgrade_prompt'] ) && 'off' === $settings['enable_account_upgrade_prompt'] ) {
 		return '';
 	}
 
-	$settings = get_leaky_paywall_settings();
+	if ( ! leaky_paywall_subscriber_is_free( $user ) || ! leaky_paywall_has_purchasable_level() ) {
+		return '';
+	}
 
 	$heading     = apply_filters( 'leaky_paywall_upgrade_prompt_heading', leaky_paywall_get_upgrade_prompt_text( 'heading' ) );
 	$description = apply_filters( 'leaky_paywall_upgrade_prompt_description', leaky_paywall_get_upgrade_prompt_text( 'description' ) );

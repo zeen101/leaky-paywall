@@ -334,6 +334,11 @@ class Leaky_Paywall_Settings
 						<th><?php esc_html_e('Account Upgrade Prompt', 'leaky-paywall'); ?></th>
 						<td>
 							<p>
+								<input type="checkbox" id="enable_account_upgrade_prompt" name="enable_account_upgrade_prompt" <?php checked('on', $settings['enable_account_upgrade_prompt']); ?> />
+								<label for="enable_account_upgrade_prompt"><?php esc_html_e('Show an upgrade prompt to free subscribers on their account page', 'leaky-paywall'); ?></label>
+							</p>
+							<div class="account-upgrade-prompt-fields <?php echo 'on' === $settings['enable_account_upgrade_prompt'] ? '' : 'hide-setting'; ?>">
+							<p>
 								<label for="account_upgrade_prompt_heading"><?php esc_html_e('Heading', 'leaky-paywall'); ?></label><br />
 								<input type="text" id="account_upgrade_prompt_heading" class="regular-text" name="account_upgrade_prompt_heading" value="<?php echo esc_attr(leaky_paywall_get_upgrade_prompt_text('heading')); ?>" />
 							</p>
@@ -348,6 +353,7 @@ class Leaky_Paywall_Settings
 							<p class="description">
 								<?php esc_html_e('Shown to free subscribers on their account page, and only when you have a paid level they can buy. Clear a field to go back to the default wording.', 'leaky-paywall'); ?>
 							</p>
+							</div>
 						</td>
 					</tr>
 
@@ -1701,6 +1707,7 @@ The %sitename% Team';
 				'cookie_expiration_interval'            => 'day',
 				'subscribe_login_message'               => __('<a href="{{SUBSCRIBE_URL}}">Subscribe</a> or <a href="{{LOGIN_URL}}">log in</a> to read the rest of this content.', 'leaky-paywall'),
 				'subscribe_upgrade_message'             => __('You must <a href="{{SUBSCRIBE_URL}}">upgrade your account</a> to read the rest of this content.', 'leaky-paywall'),
+				'enable_account_upgrade_prompt'         => 'on',
 				'account_upgrade_prompt_heading'        => __('Get full access', 'leaky-paywall'),
 				'account_upgrade_prompt_description'    => __('Read everything we publish and support our work.', 'leaky-paywall'),
 				'account_upgrade_prompt_button_text'    => __('See subscription options', 'leaky-paywall'),
@@ -1915,6 +1922,8 @@ The %sitename% Team';
 				if (!empty($_POST['subscribe_upgrade_message'])) {
 					$settings['subscribe_upgrade_message'] = wp_kses(wp_unslash($_POST['subscribe_upgrade_message']), $this->allowed_html());
 				}
+
+				$settings['enable_account_upgrade_prompt'] = !empty($_POST['enable_account_upgrade_prompt']) ? 'on' : 'off';
 
 				// isset rather than !empty, so clearing a field is saved as empty
 				// and leaky_paywall_get_upgrade_prompt_text() falls back to the
