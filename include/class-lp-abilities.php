@@ -4,8 +4,8 @@
  *
  * Read-only, admin-gated abilities that AI assistants and other clients can
  * call. They are always registered so the `leaky-paywall/` namespace stays
- * ours, but they are only exposed (REST and MCP) when "Allow AI assistants"
- * is on under Leaky Paywall > Settings > General. Off by default.
+ * ours, but they are only exposed (REST and MCP) and only run when "Allow AI
+ * assistants" is on under Leaky Paywall > Settings > General. Off by default.
  *
  * Every ability here must stay side-effect free: no gateway calls, no status
  * self-heal, no impressions or Insights events. Use leaky_paywall_compute_access()
@@ -46,7 +46,8 @@ class LP_Abilities {
 		$exposed  = isset( $settings['enable_ai_abilities'] ) && 'on' === $settings['enable_ai_abilities'];
 
 		/**
-		 * Filters whether Leaky Paywall abilities are exposed over REST and MCP.
+		 * Filters whether Leaky Paywall abilities are exposed over REST and MCP
+		 * and allowed to run at all.
 		 *
 		 * @since 5.3.5
 		 *
@@ -199,11 +200,24 @@ class LP_Abilities {
 	}
 
 	/**
-	 * Same gate as the subscriber REST routes and the settings screens.
+	 * Permission callback for every Leaky Paywall ability.
 	 *
-	 * @return bool
+	 * Refuses while "Allow AI assistants" is off. show_in_rest and mcp.public
+	 * only hide the abilities, and some connectors list every registered
+	 * ability regardless, so the setting has to be enforced here. Otherwise
+	 * the same gate as the subscriber REST routes and the settings screens.
+	 *
+	 * @return bool|WP_Error
 	 */
 	public static function can_manage() {
+		if ( ! self::exposed() ) {
+			return new WP_Error(
+				'leaky_paywall_ai_abilities_disabled',
+				__( 'Leaky Paywall refused this request because AI assistant access is turned off. A site administrator can turn it on under Leaky Paywall > Settings > General > AI Assistants.', 'leaky-paywall' ),
+				array( 'status' => 403 )
+			);
+		}
+
 		return current_user_can( apply_filters( 'manage_leaky_paywall_settings', 'manage_options' ) );
 	}
 
@@ -475,6 +489,20 @@ class LP_Abilities {
 			'total'  => count( $levels ),
 		);
 	}
+}
+
+/**
+ * Whether AI assistants may use Leaky Paywall's abilities on this site.
+ *
+ * For connectors and other plugins that want to hide the abilities instead
+ * of having each call refused.
+ *
+ * @since 5.3.9
+ *
+ * @return bool
+ */
+function leaky_paywall_ai_abilities_enabled() {
+	return LP_Abilities::exposed();
 }
 
 LP_Abilities::init();
