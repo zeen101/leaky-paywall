@@ -55,6 +55,55 @@ $leaky_paywall_settings(document).ready(function ($) {
     });
   });
 
+  /**
+   * Error notice for a failed settings AJAX request.
+   */
+  function leakyPaywallAjaxError(xhr) {
+    var msg = "Something went wrong loading this. Please try again.";
+    if (xhr && xhr.status >= 500) {
+      msg =
+        "The server returned an error (" +
+        xhr.status +
+        "). This is often a PHP memory limit, check the PHP error log.";
+    }
+    return $('<p class="leaky-paywall-ajax-error" style="color: #d63638;"></p>').text(msg);
+  }
+
+  /**
+   * Swap a row's taxonomy select for the one matching the new post type.
+   * Keeps the original select's name so the choice is saved, and puts the
+   * original back if the request fails.
+   */
+  function leakyPaywallReplaceTaxonomySelect(taxCell, post_type) {
+    var $old = taxCell.find("select");
+    var name = $old.attr("name");
+
+    taxCell.find(".leaky-paywall-ajax-error").remove();
+    $old.detach();
+    taxCell.append(
+      '<div class="spinner" style="visibility: visible; float: left;"></div>'
+    );
+
+    $.post(ajaxurl, {
+      action: "leaky-paywall-get-restriction-row-post-type-taxonomies",
+      nonce: leaky_paywall_js.lpJsNonce,
+      post_type: post_type,
+    })
+      .done(function (response) {
+        var $new = $(response);
+        if (name) {
+          $new.attr("name", name);
+        }
+        taxCell.find(".spinner").remove();
+        taxCell.append($new);
+      })
+      .fail(function (xhr) {
+        taxCell.find(".spinner").remove();
+        taxCell.append($old);
+        taxCell.append(leakyPaywallAjaxError(xhr));
+      });
+  }
+
   // Add new subscription level
   $("#leaky_paywall_subscription_level_options").on(
     "click",
@@ -69,6 +118,7 @@ $leaky_paywall_settings(document).ready(function ($) {
         nonce: leaky_paywall_js.lpJsNonce,
         "row-key": ++leaky_paywall_subscription_levels_row_key,
       };
+      $btn.nextAll(".leaky-paywall-ajax-error").remove();
       $.post(ajaxurl, data, function (response) {
         $btn.hide().next(".spinner").remove();
         $("td#issuem-leaky-paywall-subscription-level-rows").append(
@@ -79,6 +129,10 @@ $leaky_paywall_settings(document).ready(function ($) {
         $("#issuem-leaky-paywall-subscription-level-rows")
           .find(".leaky-paywall-new-level")
           .slideDown("slow");
+      }).fail(function (xhr) {
+        --leaky_paywall_subscription_levels_row_key;
+        $btn.prop("disabled", false).next(".spinner").remove();
+        $btn.after(leakyPaywallAjaxError(xhr));
       });
     }
   );
@@ -215,23 +269,7 @@ $leaky_paywall_settings(document).ready(function ($) {
       // replace taxonomy select with loader
       var post_type = $(this).children("option:selected").val();
       var taxCell = $(this).parent().next();
-      taxCell.append(
-        '<div class="spinner" style="visibility: visible; float: left;"></div>'
-      );
-      taxCell.find("select").remove();
-
-      // ajax call to find taxonomies and terms
-      var data = {
-        action: "leaky-paywall-get-restriction-row-post-type-taxonomies",
-        nonce: leaky_paywall_js.lpJsNonce,
-        post_type: post_type,
-      };
-
-      $.post(ajaxurl, data, function (response) {
-        // build out the new select box
-        taxCell.append(response);
-        taxCell.find(".spinner").remove();
-      });
+      leakyPaywallReplaceTaxonomySelect(taxCell, post_type);
     }
   );
 
@@ -242,24 +280,7 @@ $leaky_paywall_settings(document).ready(function ($) {
       // replace taxonomy select with loader
       var post_type = $(this).children("option:selected").val();
       var taxCell = $(this).parent().next();
-      taxCell.append(
-        '<div class="spinner" style="visibility: visible; float: left;"></div>'
-      );
-      taxCell.find("select").remove();
-
-      // ajax call to find taxonomies and terms
-      var data = {
-        action: "leaky-paywall-get-restriction-row-post-type-taxonomies",
-        nonce: leaky_paywall_js.lpJsNonce,
-        post_type: post_type,
-      };
-
-      $.post(ajaxurl, data, function (response) {
-        // build out the new select box
-        taxCell.find("select").remove();
-        taxCell.append(response);
-        taxCell.find(".spinner").remove();
-      });
+      leakyPaywallReplaceTaxonomySelect(taxCell, post_type);
     }
   );
 

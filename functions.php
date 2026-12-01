@@ -2847,16 +2847,7 @@ if (!function_exists('build_leaky_paywall_subscription_levels_row')) {
 				echo '<optgroup label="' . esc_attr($tax->label) . '">';
 
 				// create options for this taxonomy.
-				$terms = get_terms(
-					array(
-						'taxonomy'   => $tax->name,
-						'hide_empty' => false,
-					)
-				);
-
-				foreach ($terms as $term) {
-					echo '<option value="' . esc_attr($term->term_id) . '" ' . selected($term->term_id, $select_post_type['taxonomy'], false) . '>' . esc_html($term->name) . '</option>';
-				}
+				leaky_paywall_settings_taxonomy_term_options($tax, $select_post_type['taxonomy']);
 
 				echo '</optgroup>';
 			}
@@ -2961,16 +2952,7 @@ if (!function_exists('build_leaky_paywall_subscription_levels_row')) {
 			echo '<optgroup label="' . esc_attr($tax->label) . '">';
 
 			// create options for this taxonomy.
-			$terms = get_terms(
-				array(
-					'taxonomy'   => $tax->name,
-					'hide_empty' => false,
-				)
-			);
-
-			foreach ($terms as $term) {
-				echo '<option value="' . esc_attr($term->term_id) . '" ' . selected($term->term_id, $restriction['taxonomy'], false) . '>' . esc_html($term->name) . '</option>';
-			}
+			leaky_paywall_settings_taxonomy_term_options($tax, $restriction['taxonomy']);
 
 			echo '</optgroup>';
 		}
@@ -2993,6 +2975,75 @@ if (!function_exists('build_leaky_paywall_subscription_levels_row')) {
 		echo '<td class="narrow-cell"><span class="delete-x delete-restriction-row">&times;</span></td>';
 
 		echo '</tr>';
+	}
+
+	if (!function_exists('leaky_paywall_settings_taxonomy_term_options')) {
+
+		/**
+		 * Output the <option> tags for one taxonomy in a settings taxonomy dropdown.
+		 *
+		 * Taxonomies with more terms than the limit are not listed, because loading
+		 * every term (news sites can have hundreds of thousands of tags) exhausts
+		 * memory and freezes the browser. A term that is already saved is still
+		 * output so the setting is kept when the page is saved.
+		 *
+		 * @since 5.3.9
+		 *
+		 * @param WP_Taxonomy $tax      The taxonomy.
+		 * @param mixed       $selected The saved taxonomy value (term ID or 'all').
+		 */
+		function leaky_paywall_settings_taxonomy_term_options($tax, $selected = '')
+		{
+			/**
+			 * Maximum number of terms listed per taxonomy in the settings dropdowns.
+			 *
+			 * @since 5.3.9
+			 *
+			 * @param int         $limit Term limit. Default 500.
+			 * @param WP_Taxonomy $tax   The taxonomy.
+			 */
+			$limit = (int) apply_filters('leaky_paywall_settings_taxonomy_term_limit', 500, $tax);
+			$count = wp_count_terms(
+				array(
+					'taxonomy'   => $tax->name,
+					'hide_empty' => false,
+				)
+			);
+
+			if (is_wp_error($count)) {
+				return;
+			}
+
+			if ((int) $count > $limit) {
+
+				if (is_numeric($selected) && (int) $selected > 0) {
+					$saved_term = get_term((int) $selected, $tax->name);
+
+					if ($saved_term instanceof WP_Term) {
+						echo '<option value="' . esc_attr($saved_term->term_id) . '" selected="selected">' . esc_html($saved_term->name) . '</option>';
+					}
+				}
+
+				/* translators: %s: number of terms in the taxonomy */
+				echo '<option value="" disabled="disabled">' . esc_html(sprintf(__('Too many terms to list (%s)', 'leaky-paywall'), number_format_i18n((int) $count))) . '</option>';
+				return;
+			}
+
+			$terms = get_terms(
+				array(
+					'taxonomy'   => $tax->name,
+					'hide_empty' => false,
+				)
+			);
+
+			if (is_wp_error($terms)) {
+				return;
+			}
+
+			foreach ($terms as $term) {
+				echo '<option value="' . esc_attr($term->term_id) . '" ' . selected($term->term_id, $selected, false) . '>' . esc_html($term->name) . '</option>';
+			}
+		}
 	}
 
 	/**
@@ -3028,16 +3079,7 @@ if (!function_exists('build_leaky_paywall_subscription_levels_row')) {
 				echo '<optgroup label="' . esc_attr($tax->label) . '">';
 
 				// create options for this taxonomy.
-				$terms = get_terms(
-					array(
-						'taxonomy'   => $tax->name,
-						'hide_empty' => false,
-					)
-				);
-
-				foreach ($terms as $term) {
-					echo '<option value="' . esc_attr($term->term_id) . '">' . esc_html($term->name) . '</option>';
-				}
+				leaky_paywall_settings_taxonomy_term_options($tax);
 
 				echo '</optgroup>';
 			}
