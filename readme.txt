@@ -8,183 +8,97 @@ Tags: paywall, metered paywall, subscription plugin, membership, content restric
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-The subscription engine for news & niche publishers.
+Find out if your readers will pay. Ask for an email, see what they read, and sell subscriptions on your own WordPress site.
 
 == Description ==
 
-[Leaky Paywall](https://leakypaywall.com/) is the most flexible **paywall and subscription plugin for WordPress**. Launch a metered paywall, grow your email list with a registration wall, and sell paid subscriptions while keeping full control of your subscriber data inside WordPress.
+Leaky Paywall is for publishers on WordPress: news sites, niche magazines and content creators. It does two jobs. It asks readers for an email address before the next article, and it sells them a subscription.
 
-https://www.youtube.com/watch?v=N_E64rMBJoY
+**It's the right plugin if:**
 
-Trusted by **800+ publishers worldwide**, including local newsrooms, niche magazines, B2B media companies, and independent content creators.
+* You publish articles on WordPress and want readers' email addresses, paid subscriptions, or both
+* You want your readers, logins and subscriber records kept as WordPress users on your own site
+* You're a developer fitting it to a client's site and need hooks, filters and a REST API
 
-Leaky Paywall makes it easy to launch a subscription business without expensive enterprise software. Install the plugin, activate List Builder, and start building your audience in minutes.
+**It's not the right plugin if:**
 
-= Launch a Paywall in Minutes =
+* You sell courses, downloads or a community forum. A membership plugin fits better.
+* You only need to put one page behind a password. WordPress already does that.
 
-With Leaky Paywall you can:
+= The problem it fixes =
 
-* Launch a **metered paywall**
-* Add **paid subscriptions with Stripe**
-* Capture reader emails with a **registration wall**
-* Restrict content anywhere on your site
-* Keep **full control of your subscriber data**
+You've got readers. You're not getting the most out of them. They read an article, leave, and you never find out who they were.
 
-Everything runs **natively inside WordPress** with no external platform required.
+Leaky Paywall gives them a taste first. A reader gets one free article, trades an email address for more, and pays when they're ready. It all happens on your own WordPress site: your readers, your subscriber list and your logins stay with you.
 
-= What's Included Free in Leaky Paywall =
+Subscriber Insights is now free for publishers selling paid subscriptions through Stripe. You see what every logged-in reader clicks, free or paid, and you can download the list to email the ones who keep coming back.
 
-Leaky Paywall includes powerful tools to start building your audience and monetizing your content right away.
+= What you keep =
 
-= List Builder Registration Wall =
+* **Your search traffic.** Search engines can still read a metered article. The Spanish Eye launched in 2025 with an email-only wall. Its search traffic was unaffected, and it went from zero to more than 16,000 newsletter subscribers in about a year and a half.
+* **Your subscribers.** Each one is a normal WordPress user on your site. If you turn Leaky Paywall off, they stay.
+* **The paying subscribers you already have.** Our revenue share applies only to new paid subscribers. The ones you bring with you don't count.
 
-List Builder is a prebuilt **NYT-style registration wall** that turns anonymous readers into known subscribers.
+= How it works =
 
-Instead of popups, readers are prompted to register or log in seamlessly to continue reading.
+1. **Ask for an email.** Keep the defaults: one free article, and an email only. On the second article, readers see the registration wall.
+2. **Send your newsletter.** Export the readers who sign up to your email tool, or send them across with Zapier.
+3. **Ask for money when they're ready.** Subscriber Insights shows you which free readers keep coming back. Download the list and email them a promo.
 
-* Activate in minutes with no design or development required
-* Combined login and registration flow modeled after major news publishers
-* Mobile-friendly and fully styled out of the box
-* Grow your email list faster than traditional newsletter popups
-* Export registered readers to your email platform or send via Zapier
-* Sync subscribers with CRM integrations available on paid plans
+Why the second article? The average visit is about 1.7 pages, so a wall on article three is one most readers never see. Across twelve publishers who ask on the second article, the wall signs up 3.2 to 6.7% of the readers who see it. A newsletter popup gets 0.9 to 1.45%. Out of every 1,000 readers, that's 32 to 67 emails instead of 9 to 15.
 
-= Multiple Subscription Levels =
+= Know who's reading: Subscriber Insights, now free =
 
-Create as many subscription tiers as your business needs.
+Subscriber Insights is free once you connect Stripe and sell paid subscriptions. When a reader logs in, you can see your subscribers in action.
 
-* Free, premium, annual, or VIP subscription tiers
-* Unlimited levels with no upfront license cost
-* Powered by Stripe with Apple Pay and Google Pay support
-* Start free with **10% revenue share on paid subscriptions**
-* Upgrade anytime to reduce or remove the revenue share
+* **Every click from a logged-in reader.** Free registered readers and paid subscribers, both tracked.
+* **Your most popular articles, in two lists.** What your paid subscribers read, and what your free registered readers read. They're often not the same articles.
+* **Your engaged free readers.** The people who keep coming back and haven't paid yet.
+* **Your quiet paid subscribers.** The people who are paying and have stopped reading.
 
-= Publisher Dashboard =
+= Email a promo or a nudge =
 
-A dedicated dashboard inside WordPress gives you an instant view of your subscription business.
+Download either list as a CSV and send the email from your own email tool.
 
-See:
+* **A promo for engaged free readers.** You don't need a coupon. Create a hidden subscription level at the promo price and email the link only to those readers.
+* **A nudge for quiet paid subscribers.** Send them your best recent articles and bring them back while they're still paying.
 
-* Revenue trends
-* New subscriber registrations
-* Paid subscription activity
-* Top performing content
+Want it done for you? Offer Engine, on paid plans, sends the promos automatically and makes a save offer when a subscriber goes to cancel.
 
-All directly inside your WordPress admin.
+= What else is in the free plugin =
 
-= Flexible Paywall and Content Control =
+* A registration wall that asks for an email address, with login and sign-up in one form
+* A metered paywall: you pick how many free articles, and which posts, categories, tags or post types count
+* Hard paywalls, plus the option to lock a single block inside an article
+* Free and paid subscription levels, as many as you need, each with its own price and length
+* Stripe payments by card, Apple Pay and Google Pay, paid straight into your own Stripe account
+* Export of your registered readers to Mailchimp, Kit or ActiveCampaign, or a Zapier connection
+* AI crawlers blocked from your articles, while search engines still get through
 
-Leaky Paywall supports multiple paywall models so you can monetize your content your way.
+The free plugin costs nothing to install, and once you start charging, we take 10% of payments from new paid subscribers. No setup fee and no credit card.
 
-* Metered paywalls
-* Hard paywalls
-* Dynamic and hybrid paywalls
-* Restrict content by post, category, tag, taxonomy, or post type
-* Restrict individual content blocks within articles
-* Customizable paywall messaging
-* Subscriber management tools
-* Stripe payment processing (Verified Stripe Partner)
-* REST API and developer hooks
+= On paid plans =
 
-= Upgrade to Leaky Paywall Pro =
+* Automatic renewals, free trials and coupons
+* Offer Engine: automatic promos for engaged free readers, and save offers for subscribers about to cancel
+* Group and corporate subscriptions
+* Setup help on Zoom
+* Connections to Mailchimp, HubSpot, Salesforce, WooCommerce, print circulation tools like SimpleCirc and Omeda, and more
+* A lower revenue share on higher plans, down to 0% on Enterprise
 
-As your subscription business grows, Leaky Paywall Pro unlocks powerful tools used by professional publishers.
+Current plans and prices are at [leakypaywall.com/pricing](https://leakypaywall.com/pricing/).
 
-= Revenue and Monetization =
+= Who's behind it =
 
-* **Reduce or remove the 10% revenue share**
-* Recurring subscriptions
-* Free trials and promotional coupons
-* Bulk, corporate, and group subscriptions
-* IP-based subscriptions for organizations
+We built Leaky Paywall ten years ago, when a publisher asked us for something better than a hard paywall. Over 600 publishers use it today: local news sites, niche magazines and independent writers. I run a niche magazine on it myself. Tea Journey has no daily newsroom, and its wall signs up 3.6% of the readers who see it.
 
-= Data and Insights =
+= Get started =
 
-* **Subscriber Insights** helps identify readers most likely to subscribe
-* Churn risk alerts
-* Top converting content reports
-* Subscriber behavior trends
-* Incognito browsing blocking
+Install the plugin, connect Stripe, and keep the defaults. The [setup guide](https://docs.leakypaywall.com/article/39-setting-up-leaky-paywall) has a video for each step. If something doesn't look right, post in the support forum here and someone on our team will answer.
 
-= Integrations and Extensions =
+Rather talk it through first? [Book a demo](https://leakypaywall.com/demo).
 
-Leaky Paywall integrates with the tools publishers already use.
-
-* Salesforce
-* HubSpot
-* Mailchimp
-* Zapier
-* simplecirc
-* Omeda
-* WooCommerce
-
-= Flowletter Newsletters =
-
-Create and send newsletters directly inside WordPress with **Flowletter**.
-
-Subscribers are automatically logged in when clicking from your newsletter, eliminating paywall friction and improving conversion.
-
-Includes:
-
-* Email automation
-* Welcome sequences
-* Free and paid newsletter tiers
-* Subscriber segmentation
-
-= Mobile Apps with UniPress =
-
-Launch native **iOS and Android apps** connected to your WordPress site.
-
-* WordPress content sync via API
-* Paywall restrictions honored
-* Push notifications
-* Easy subscriber login
-
-Leaky Paywall currently offers **50+ extensions** to expand your subscription business.
-
-= Support =
-
-Paid plans include **priority support**, onboarding assistance, and dedicated publisher success guidance.
-
-[Upgrade to Leaky Paywall Pro](https://leakypaywall.com/upgrade-to-leaky-paywall-pro/)
-
-= Perfect For =
-
-Leaky Paywall is used by publishers of all sizes, including:
-
-* Local news organizations launching digital subscriptions
-* Niche magazines and membership publications
-* B2B publishers selling premium research
-* Independent writers monetizing their audience
-* Content creators building subscription communities
-
-Unlike hosted platforms like Substack or Ghost, **you retain full control of your subscriber data, content, and revenue inside WordPress.**
-
-= Why Publishers Choose Leaky Paywall =
-
-* **WordPress Native** — subscribers are stored as WordPress users
-* **Free to Start** — launch without upfront costs
-* **Flexible Monetization** — metered, hard, or hybrid paywalls
-* **Full Developer Control** — extensive hooks, filters, and APIs
-* **Trusted by 800+ publishers worldwide**
-
-Leaky Paywall is backed by extensive documentation and an active development community.
-
-= Get Started =
-
-Leaky Paywall is free.
-
-Install the plugin, activate List Builder, and start growing your audience today.
-
-Ready to unlock advanced tools and keep more of your subscription revenue?
-
-Upgrade to **Leaky Paywall Pro** for recurring subscriptions, deeper analytics, and powerful integrations.
-
-* Learn more at [leakypaywall.com](https://leakypaywall.com/)
-* Documentation: [docs.leakypaywall.com](https://docs.leakypaywall.com/)
-* Publisher resources: [publisherrevenue.com](https://publisherrevenue.com/)
-* Paywall Podcast: [leakypaywall.com/paywall-podcast](https://leakypaywall.com/paywall-podcast/)
-* YouTube: [youtube.com/@leakypaywall](https://www.youtube.com/@leakypaywall)
+Pete
 
 == Installation ==
 
@@ -193,29 +107,71 @@ Upgrade to **Leaky Paywall Pro** for recurring subscriptions, deeper analytics, 
 
 == Frequently Asked Questions ==
 
-= How does Leaky Paywall work? =
+= Is the plugin free, or does it cost something? =
 
-The Leaky Paywall meter restricts by X number of free articles over a Y time period (days, weeks, months, years). There is a visibility setting on the post edit screen you can use to override the global meter setting, for example making an article always free or always require a subscription.
+It's free to install and use. If you add paid subscription levels, we take 10% of payments from new paid subscribers. Subscribers you had before you joined us don't count. Higher plans lower the share: see [plans](https://leakypaywall.com/pricing/).
 
-= What is List Builder? =
+= Is Subscriber Insights really free? =
 
-List Builder is a prebuilt registration wall and login system modeled after the New York Times. It prompts readers to register with their email to continue reading, helping grow your email list faster than traditional popup newsletter prompts. Registration and login happen in the same seamless flow.
+Yes, for publishers selling paid subscriptions. Connect Stripe, add a paid subscription level, and it's included at no extra cost. You see every click from a logged-in reader, your most popular articles for paid subscribers and for free registered readers, your engaged free readers, and your quiet paid subscribers. You can download each list as a CSV.
 
-= How does pricing work? =
+= What does Subscriber Insights track? =
 
-Leaky Paywall 5.0 is free to install and use. If you add paid subscription levels, the free plan includes a 10% revenue share on new paid subscriptions. You only pay when you make money. Upgrade to a paid plan at any time to reduce or completely remove the revenue share.
+Readers who are logged in, free or paid. A reader who hasn't signed up yet isn't tracked by name, which is one more reason to ask for an email on the second article.
 
-= What payment gateways do you support? =
+= How do I send a promo without a paid plan? =
 
-We support Stripe by default and are a Stripe Verified Partner. Apple Pay, Google Pay, and other methods are supported through Stripe. Paid plans unlock hundreds of additional international payment gateways via WooCommerce integration.
+Download your engaged free readers from Subscriber Insights as a CSV and email them from your own email tool. You don't need a coupon: create a hidden subscription level at the promo price and send the link only to those readers.
 
-= What kind of subscriptions can I create? =
+= What is Offer Engine? =
 
-You can create multiple subscription tiers such as free, premium, annual, or VIP. The free plugin supports one-time payments. Recurring payments, trials, and coupons are available on paid plans.
+It's on paid plans, and it does the promos for you. A free reader who keeps hitting the paywall gets an offer to subscribe automatically, and a subscriber who goes to cancel gets a save offer first.
 
-= If I deactivate Leaky Paywall will I lose all my subscriber data? =
+= Should I offer a free subscription or charge right away? =
 
-You can deactivate Leaky Paywall at any time without losing any subscriber data. All subscribers are stored as WordPress users in your database.
+Start with free registration. Ask for an email on the second article, send your newsletter, and add a paid level when your readers know what they'd be paying for. Some publishers run free registration only for the first three to six months.
+
+= How many free articles should I give? =
+
+One, then ask for an email on the second. In the twelve-publisher data, one free article signed up 3.2 to 6.7% of readers. No free articles signed up 0.1%, and six free articles signed up 1.4%.
+
+= What's a good number to expect? =
+
+At the wall: 3.2 to 6.7% of the readers who see it sign up. News sites sit at the low end and niche publications at the high end.
+
+Free to paid: local news runs 5 to 10% of registered readers, and niche publications tend to run lower. Small Boats Nation, a niche maritime publication, has 27 paying subscribers out of 897 free registered readers. That's about 3%, and solid for a niche magazine.
+
+= Will I lose search traffic? =
+
+Search engines can still read a metered article. Traffic can dip for a month or two while casual visitors drop off, then it grows as your newsletter list grows.
+
+= Can I keep AI crawlers out of my articles? =
+
+Yes. You can lock articles so AI crawlers only get the teaser, and search engines still get through.
+
+= I installed it, but the paywall doesn't show up. =
+
+Test it logged out, in a private browser window. If the wall still doesn't show, it's usually caching: your caching plugin or your host is serving a saved copy of the page. Post in the support forum with the name of your caching plugin and your host, and we'll help you sort it out.
+
+= Do I need Stripe? =
+
+Stripe is the default, with Apple Pay and Google Pay. Paid plans add other payment gateways through WooCommerce.
+
+= I'm on Substack or Ghost. Can I move? =
+
+Yes. Your subscribers come across matched by email address, and the ones you bring don't count toward the revenue share. Coming from Ghost, readers set a password the first time they log in, because Ghost uses emailed login links. Coming from Substack, readers reset their password. Many publishers keep their Substack newsletter running.
+
+= What kinds of subscriptions can I create? =
+
+Free and paid levels, as many as you need: free, quarterly, annual or VIP. In the free plugin, a paid level is a one-time payment for a set length of time, such as a quarterly or annual pass. Automatic renewals, free trials and coupons are on paid plans.
+
+= If I deactivate Leaky Paywall, will I lose my subscribers? =
+
+No. Each subscriber is a normal WordPress user on your site, so they stay when the plugin is off.
+
+= What is the List Builder registration wall? =
+
+It's our name for the wall that asks for an email address before the next article. Readers sign up or log in from the same form, and you get their email address for your newsletter.
 
 == Screenshots ==
 
