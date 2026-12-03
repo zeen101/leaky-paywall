@@ -170,12 +170,40 @@ class LP_List_Builder
                     </div>
                     <?php endif; ?>
 
-                    <div id="lplb-upgrade-panel" class="Slider__InnerContainer Slider__InnerContainer--scrolled" style="display:none;">
-                        <h1 class="Slider__ExpandedHeader"><?php echo esc_html($upgrade_heading); ?></h1>
-                        <div class="Slider__ExpandedSubHeader"><?php echo wp_kses($upgrade_subheading, self::allowed_text_html()); ?></div>
+                    <?php echo self::get_upgrade_panel( $upgrade_heading, $upgrade_subheading, $upgrade_button_text, $subscribe_url, $login_url, $paid_only ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+
+                </div>
+            </div>
+        </div>
+
+    <?php
+    }
+
+    /**
+     * Build the upgrade panel shown to readers who need a paid level.
+     *
+     * The wrapper keeps its id and Slider classes so the slide-up and the
+     * show/hide in lp-list-builder.js keep working whatever goes inside.
+     * Links inside with the Slider__ExpandedButton class record where the
+     * nag was shown before navigating (js/script.js).
+     *
+     * @param string $heading     Upgrade heading from the settings.
+     * @param string $subheading  Upgrade subheading from the settings.
+     * @param string $button_text Upgrade button text from the settings.
+     * @param string $subscribe_url Subscribe page URL, filtered.
+     * @param string $login_url   Login URL; empty when the reader is logged in.
+     * @param bool   $paid_only   Whether the current post is paid-only.
+     * @return string Panel HTML.
+     */
+    public static function get_upgrade_panel( $heading, $subheading, $button_text, $subscribe_url, $login_url, $paid_only )
+    {
+        ob_start();
+        ?>
+                        <h1 class="Slider__ExpandedHeader"><?php echo esc_html($heading); ?></h1>
+                        <div class="Slider__ExpandedSubHeader"><?php echo wp_kses($subheading, self::allowed_text_html()); ?></div>
                         <?php if ( $subscribe_url ) : ?>
                             <a href="<?php echo esc_url($subscribe_url); ?>" class="Slider__ExpandedButton" style="display:inline-block;text-align:center;text-decoration:none;">
-                                <?php echo esc_html($upgrade_button_text); ?>
+                                <?php echo esc_html($button_text); ?>
                             </a>
                         <?php endif; ?>
                         <?php if ( $login_url ) : ?>
@@ -184,13 +212,38 @@ class LP_List_Builder
                                 <a href="<?php echo esc_url( $login_url ); ?>"><?php esc_html_e( 'Log in here', 'leaky-paywall' ); ?></a>
                             </p>
                         <?php endif; ?>
-                    </div>
+        <?php
+        $content = ob_get_clean();
 
-                </div>
-            </div>
-        </div>
+        $context = array(
+            'heading'       => $heading,
+            'subheading'    => $subheading,
+            'button_text'   => $button_text,
+            'subscribe_url' => $subscribe_url,
+            'login_url'     => $login_url,
+            'paid_only'     => $paid_only,
+        );
 
-    <?php
+        /**
+         * Filters the inner HTML of the List Builder upgrade panel.
+         *
+         * @param string $content Default panel HTML.
+         * @param array  $context Heading, subheading, button_text, subscribe_url,
+         *                        login_url (empty when logged in) and paid_only.
+         */
+        $content = apply_filters( 'lp_list_builder_upgrade_panel_html', $content, $context );
+
+        /**
+         * Filters the CSS classes on the List Builder upgrade panel wrapper.
+         *
+         * @param string[] $classes Wrapper classes.
+         * @param array    $context Same as lp_list_builder_upgrade_panel_html.
+         */
+        $classes = (array) apply_filters( 'lp_list_builder_upgrade_panel_classes', array( 'Slider__InnerContainer', 'Slider__InnerContainer--scrolled' ), $context );
+
+        return '<div id="lplb-upgrade-panel" class="' . esc_attr( implode( ' ', array_map( 'sanitize_html_class', $classes ) ) ) . '" style="display:none;">'
+            . wp_kses_post( $content )
+            . '</div>';
     }
 
     /**
