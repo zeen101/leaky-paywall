@@ -3,7 +3,7 @@ Contributors: zeen101, layotte, pericson, endocreative
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.3.8
+Stable tag: 5.3.9
 Tags: paywall, metered paywall, subscription plugin, membership, content restriction
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -188,6 +188,17 @@ It's our name for the wall that asks for an email address before the next articl
 
 == Changelog ==
 
+= 5.3.9 =
+* New: The account page upgrade prompt can be turned off under Settings > General.
+* Fix: List Builder's sign-up form now stays on screen on shorter laptop screens and phones. Previously the Continue button could fall below the bottom of the screen, leaving readers on a blocked page with no visible form.
+* Fix: Connecting Stripe Connect no longer overwrites a site's own live Stripe keys, and Disconnect no longer clears them. The "You do not have access to the account" error now offers a Disconnect link.
+* Fix: Reactivating or reinstalling Leaky Paywall on a configured site no longer restarts the setup wizard.
+* Fix: One-time Stripe purchases no longer ask readers to allow future charges to their card.
+* Fix: PayPal Standard checkouts no longer get refused for a reused invoice ID on accounts that block repeat invoices.
+* Fix: Adding a level or editing restrictions no longer stalls on sites with very large numbers of tags or categories. Taxonomies with more than 500 terms show a notice instead of the full list, and the chosen taxonomy is now saved after changing the post type.
+* Security: The AI Assistants setting is now enforced for every connector, so Leaky Paywall's abilities can't run while it is off.
+* Improvement: Developers can change the List Builder upgrade panel's HTML and classes with the new lp_list_builder_upgrade_panel_html and lp_list_builder_upgrade_panel_classes filters.
+
 = 5.3.8 =
 * New: the subscriber page has a "View in Insights" link that opens the subscriber in Leaky Paywall Insights.
 
@@ -209,17 +220,6 @@ It's our name for the wall that asks for an email address before the next articl
 * Fix: When a reader's browser blocks the Stripe payment form (cookie settings, a browser extension or a work network), the registration form now explains the problem instead of leaving a Next button that does nothing, and the attempt is recorded in the debug log with the likely cause.
 * Fix: Reading subscribers through the Leaky Paywall REST API no longer changes their status. A subscriber whose expiration date has passed is reported with has_access false and keeps their stored status until their next visit or the daily expiration check.
 * Improvement: Removed an unused Insights reports request handler and its unused scripts.
-
-= 5.3.4 =
-* Fix: Stripe signups no longer get stuck on "Processing" after clicking Next when the Billing Address option is turned on.
-* Fix: A partial refund in Stripe no longer removes a subscriber's access. Only a full refund ends access, and the refund is still recorded.
-* Fix: A delayed trial with a setup fee now stays on trial until it converts, instead of showing as active once the fee is paid.
-* Fix: Row actions, including Send Receipt, show again on the Transactions list.
-* Improvement: The registration Next button now reads "Continue to Payment". Developers can change it with the leaky_paywall_registration_next_text filter.
-* Improvement: Logged-in readers no longer see an empty Account Details heading on the registration form.
-* Improvement: Quick Edit and Trash are removed from individual transaction rows, since transactions are financial records. Trash is still available as a bulk action.
-* Improvement: List Builder now enforces its minimum password length on signup. Developers can change it with the lp_list_builder_min_password_length filter.
-* New: Developers can let a logged-in reader buying another level start a separate Stripe subscription instead of switching their current one, using the leaky_paywall_stripe_switch_existing_subscription filter.
 
 For older changelog entries, please see the [changelog.txt file](https://plugins.svn.wordpress.org/leaky-paywall/trunk/changelog.txt) delivered with the plugin.
 
