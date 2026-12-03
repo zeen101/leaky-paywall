@@ -41,11 +41,24 @@
 
  }
 
+ /* Anchored to the bottom of the screen and sized to its content, so the form
+    stays in view on short screens. A fixed top offset pushed the Continue
+    button below the fold under ~740px of viewport height. */
  .Slider__InnerContainer--scrolled {
+     top: auto;
      bottom: 0;
-     /* height: calc(100vh - 52px); */
-     height: 100vh;
-     top: 350px;
+     height: auto;
+     min-height: calc(100vh - 350px);
+     max-height: 100vh;
+     overflow-y: auto;
+     box-sizing: border-box;
+ }
+
+ @media (max-height: 700px) {
+     .Slider__InnerContainer {
+         padding-top: 40px;
+         padding-bottom: 40px;
+     }
  }
 
  .Slider__ExpandedHeader {
