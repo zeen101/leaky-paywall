@@ -36,6 +36,39 @@ if ( ! function_exists( 'leaky_paywall_general_metaboxes' ) ) {
 
 }
 
+if ( ! function_exists( 'leaky_paywall_visibility_level_options' ) ) {
+	/**
+	 * Output the level <option>s for a Visibility select.
+	 *
+	 * Deleted levels are left out so editors can't pick them, unless the
+	 * post already uses one: hiding it then would drop it on the next save
+	 * and quietly change who can read the post.
+	 *
+	 * @since 5.3.10
+	 *
+	 * @param array $levels   Levels from the settings.
+	 * @param array $selected Level IDs this list currently has selected.
+	 */
+	function leaky_paywall_visibility_level_options( $levels, $selected ) {
+		foreach ( $levels as $key => $level ) {
+			$is_selected = in_array( $key, (array) $selected ); // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- stored IDs are strings, level keys are ints.
+			$is_deleted  = ! empty( $level['deleted'] );
+
+			if ( $is_deleted && ! $is_selected ) {
+				continue;
+			}
+
+			$label = 'ID: ' . $key . ' - ' . ( isset( $level['label'] ) ? $level['label'] : '' );
+
+			if ( $is_deleted ) {
+				$label .= ' ' . __( '(deleted)', 'leaky-paywall' );
+			}
+
+			echo '  <option value="' . esc_attr( $key ) . '" ' . selected( $is_selected, true, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+	}
+}
+
 if ( ! function_exists( 'leaky_paywall_content_visibility' ) ) {
 	/**
 	 * Display Leaky Paywall metaboxe for content visibility
@@ -73,9 +106,7 @@ if ( ! function_exists( 'leaky_paywall_content_visibility' ) ) {
 
 		if ( ! empty( $settings['levels'] ) ) {
 			echo '<select id="issuem-leaky-paywall-only-visible" name="leaky_paywall_only_visible[]" style="' . esc_attr( $only_visible ) . '"  multiple="multiple">';
-			foreach ( $settings['levels'] as $key => $level ) {
-				echo '  <option value="' . esc_attr( $key ) . '" ' . selected( in_array( $key, $visibility['only_visible'] ), true, false ) . '>' . 'ID: ' . esc_html( $key ) . ' - ' . esc_html( $level['label'] ) . '</option>';
-			}
+			leaky_paywall_visibility_level_options( $settings['levels'], $visibility['only_visible'] );
 			echo '</select>';
 		}
 
@@ -88,9 +119,7 @@ if ( ! function_exists( 'leaky_paywall_content_visibility' ) ) {
 		if ( ! empty( $settings['levels'] ) ) {
 			echo '<select id="issuem-leaky-paywall-always-visible" name="leaky_paywall_always_visible[]" style="' . esc_attr( $always_visible ) . '" multiple="multiple">';
 			echo '  <option value="-1" ' . selected( in_array( '-1', $visibility['always_visible'], true ), true, false ) . '>' . esc_html__( 'Everyone', 'leaky-paywall' ) . '</option>';
-			foreach ( $settings['levels'] as $key => $level ) {
-				echo '  <option value="' . esc_attr( $key ) . '" ' . selected( in_array( $key, $visibility['always_visible'] ), true, false ) . '>' . 'ID: ' . esc_html( $key ) . ' - ' . esc_html( $level['label'] ) . '</option>';
-			}
+			leaky_paywall_visibility_level_options( $settings['levels'], $visibility['always_visible'] );
 			echo '</select>';
 		}
 
@@ -102,9 +131,7 @@ if ( ! function_exists( 'leaky_paywall_content_visibility' ) ) {
 
 		if ( ! empty( $settings['levels'] ) ) {
 			echo '<select id="issuem-leaky-paywall-only-always-visible" name="leaky_paywall_only_always_visible[]" style="' . esc_attr( $only_always_visible ) . '" multiple="multiple">';
-			foreach ( $settings['levels'] as $key => $level ) {
-				echo '  <option value="' . esc_attr( $key ) . '" ' . selected( in_array( $key, $visibility['only_always_visible'] ), true, false ) . '>' . 'ID: ' . esc_html( $key ) . ' - ' . esc_html( $level['label'] ) . '</option>';
-			}
+			leaky_paywall_visibility_level_options( $settings['levels'], $visibility['only_always_visible'] );
 			echo '</select>';
 		}
 
