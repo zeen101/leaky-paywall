@@ -35,6 +35,21 @@ class Leaky_Paywall {
 	private $basename = LEAKY_PAYWALL_BASENAME;
 
 	/**
+	 * the_content callback added while an ability runs outside a REST request.
+	 *
+	 * @var array|null
+	 */
+	private $ability_content_filter = null;
+
+	/**
+	 * How many ability executions are in progress, so nested calls only
+	 * remove the content filter when the outermost one finishes.
+	 *
+	 * @var int
+	 */
+	private $ability_depth = 0;
+
+	/**
 	 * Class constructor, puts things in motion
 	 *
 	 * @since 1.0.0
@@ -60,6 +75,7 @@ class Leaky_Paywall {
 		add_action( 'wp', array( $this, 'process_content_restrictions' ) );
 		add_action( 'wp', array( $this, 'process_pdf_restrictions' ) );
 		add_action( 'rest_api_init', array( $this, 'process_rest_content_restrictions' ) );
+		add_filter( 'wp_register_ability_args', array( $this, 'restrict_ability_content' ) );
 		add_action( 'wp_head', array( $this, 'output_paywall_schema' ) );
 
 		add_filter( 'issuem_pdf_attachment_url', array( $this, 'restrict_pdf_attachment_url' ), 10, 2 );
@@ -79,6 +95,72 @@ class Leaky_Paywall {
 		$restrictions = new Leaky_Paywall_Restrictions();
 		add_filter( 'the_content', array( $restrictions, 'process_rest_content_restrictions' ) );
 
+	}
+
+	/**
+	 * Restrict content rendered by an ability that runs outside a REST request.
+	 *
+	 * Abilities such as core/content-query (WP 7.2) render the_content for any
+	 * logged-in user. Over REST, process_rest_content_restrictions() already
+	 * filters it; when an ability runs from PHP (the MCP Adapter's WP-CLI
+	 * transport, or a plugin calling WP_Ability::execute() for the current
+	 * reader), nothing did, and restricted posts came back in full.
+	 *
+	 * Wraps each ability's execute callback rather than using the
+	 * wp_before/after_execute_ability actions, because the after action does
+	 * not fire when the callback errors or throws, which would leave the
+	 * filter on for the rest of the request.
+	 *
+	 * @param array $args Ability registration arguments.
+	 * @return array
+	 */
+	public function restrict_ability_content( $args ) {
+		if ( ! is_array( $args ) || empty( $args['execute_callback'] ) || ! is_callable( $args['execute_callback'] ) ) {
+			return $args;
+		}
+
+		$callback = $args['execute_callback'];
+
+		$args['execute_callback'] = function ( ...$callback_args ) use ( $callback ) {
+			$this->start_ability_content_restrictions();
+
+			try {
+				return $callback( ...$callback_args );
+			} finally {
+				$this->stop_ability_content_restrictions();
+			}
+		};
+
+		return $args;
+	}
+
+	/**
+	 * Add the REST content filter for the duration of an ability's callback.
+	 */
+	private function start_ability_content_restrictions() {
+		++$this->ability_depth;
+
+		if ( ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || null !== $this->ability_content_filter ) {
+			return;
+		}
+
+		$this->ability_content_filter = array( new Leaky_Paywall_Restrictions(), 'process_rest_content_restrictions' );
+		add_filter( 'the_content', $this->ability_content_filter );
+	}
+
+	/**
+	 * Remove the filter added by start_ability_content_restrictions() once the
+	 * outermost ability finishes, so later front-end rendering is unaffected.
+	 */
+	private function stop_ability_content_restrictions() {
+		$this->ability_depth = max( 0, $this->ability_depth - 1 );
+
+		if ( $this->ability_depth > 0 || null === $this->ability_content_filter ) {
+			return;
+		}
+
+		remove_filter( 'the_content', $this->ability_content_filter );
+		$this->ability_content_filter = null;
 	}
 
 	/**
