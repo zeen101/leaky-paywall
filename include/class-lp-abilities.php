@@ -94,11 +94,29 @@ class LP_Abilities {
 			return;
 		}
 
+		// WP 7.2 checks required_capabilities before permission_callback and
+		// lets clients see which abilities a user can run without calling
+		// them. permission_callback stays: it also enforces the "Allow AI
+		// assistants" setting. Before 7.2 the argument is unknown and
+		// WP_Ability raises _doing_it_wrong, so only send it when supported.
+		if ( method_exists( 'WP_Ability', 'get_required_capabilities' ) && ! isset( $args['required_capabilities'] ) ) {
+			$args['required_capabilities'] = array( self::manage_capability() );
+		}
+
 		$registry = WP_Abilities_Registry::get_instance();
 
 		if ( $registry ) {
 			$registry->register( $name, $args );
 		}
+	}
+
+	/**
+	 * Capability that manages Leaky Paywall settings.
+	 *
+	 * @return string
+	 */
+	private static function manage_capability() {
+		return apply_filters( 'manage_leaky_paywall_settings', 'manage_options' );
 	}
 
 	public static function register_category() {
@@ -218,7 +236,7 @@ class LP_Abilities {
 			);
 		}
 
-		return current_user_can( apply_filters( 'manage_leaky_paywall_settings', 'manage_options' ) );
+		return current_user_can( self::manage_capability() );
 	}
 
 	/**
