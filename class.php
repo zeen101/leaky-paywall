@@ -644,7 +644,8 @@ class Leaky_Paywall {
 
 		if ( ( $gateways->is_gateway_enabled( 'stripe' ) || $gateways->is_gateway_enabled('stripe_checkout') ) && leaky_paywall_get_stripe_public_key() ) {
 
-			wp_enqueue_script('leaky_paywall_stripe_registration', LEAKY_PAYWALL_URL . 'js/stripe-registration.js', array('jquery', 'stripe'), LEAKY_PAYWALL_VERSION, true);
+			// Same loading as Stripe.js: WordPress won't defer Stripe.js while a script that depends on it loads normally.
+			wp_enqueue_script('leaky_paywall_stripe_registration', LEAKY_PAYWALL_URL . 'js/stripe-registration.js', array('jquery', 'stripe'), LEAKY_PAYWALL_VERSION, leaky_paywall_stripe_script_args(true));
 
 			wp_localize_script(
 				'leaky_paywall_stripe_registration',

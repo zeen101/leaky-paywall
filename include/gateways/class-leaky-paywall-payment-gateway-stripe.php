@@ -1076,7 +1076,8 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 
 
 	/**
-	 * Load Stripe JS. Need to load it on every page for Stripe Radar rules.
+	 * Load Stripe JS. Need to load it on every page for Stripe Radar rules. Deferred so it doesn't block
+	 * the page from drawing; see leaky_paywall_stripe_script_args().
 	 *
 	 * @since  4.0.0
 	 */
@@ -1091,7 +1092,7 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 		));
 
 		if ('off' == $settings['stripe_restrict_assets'] || in_array(get_the_ID(), $load_on)) {
-			wp_enqueue_script('stripe', 'https://js.stripe.com/v3/', array('jquery'), LEAKY_PAYWALL_VERSION, false);
+			wp_enqueue_script('stripe', 'https://js.stripe.com/v3/', array('jquery'), LEAKY_PAYWALL_VERSION, leaky_paywall_stripe_script_args(false));
 		}
 	}
 }

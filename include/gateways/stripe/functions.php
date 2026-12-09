@@ -170,6 +170,45 @@ function leaky_paywall_stripe_checkout_button( $level, $level_id ) {
 }
 
 /**
+ * Loading arguments for Stripe.js and the scripts that depend on it.
+ *
+ * Stripe.js is deferred so it no longer holds up the first paint of every page. Deferred scripts run in
+ * order before the page's ready event, so Stripe() is defined by the time LP's checkout code (and any
+ * extension code in a ready handler) uses it. WordPress only defers a script when every script that depends
+ * on it is deferred too, so LP's own dependents use these same arguments. Async is not used: it can finish
+ * after the ready event, and checkout would then report that Stripe was blocked.
+ *
+ * On WordPress before 6.3, which has no loading strategies, the array is read as "load in the footer".
+ *
+ * @since 5.3.10
+ *
+ * @param bool $in_footer Whether the script belongs in the footer.
+ * @return array|bool Arguments for wp_enqueue_script()'s fifth parameter.
+ */
+function leaky_paywall_stripe_script_args( $in_footer ) {
+	/**
+	 * Filters how Stripe.js and LP's Stripe checkout script load.
+	 *
+	 * Return '' to load them as blocking scripts again, for example when a theme or custom snippet calls
+	 * Stripe() as soon as it runs rather than in a ready handler.
+	 *
+	 * @since 5.3.10
+	 *
+	 * @param string $strategy 'defer' (default) or ''.
+	 */
+	$strategy = apply_filters( 'leaky_paywall_stripe_script_strategy', 'defer' );
+
+	if ( 'defer' !== $strategy ) {
+		return (bool) $in_footer;
+	}
+
+	return array(
+		'in_footer' => (bool) $in_footer,
+		'strategy'  => 'defer',
+	);
+}
+
+/**
  * Get stripe public key
  */
 function leaky_paywall_get_stripe_public_key() {
