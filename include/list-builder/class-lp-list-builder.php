@@ -143,7 +143,7 @@ class LP_List_Builder
 
                     <?php if ( $signup_enabled ) : ?>
                     <div id="lplb-subscribe-panel" class="Slider__InnerContainer Slider__InnerContainer--scrolled">
-                        <h1 class="Slider__ExpandedHeader"><?php echo esc_html($heading); ?></h1>
+                        <h2 class="Slider__ExpandedHeader"><?php echo esc_html($heading); ?></h2>
                         <div class="Slider__ExpandedSubHeader"><?php echo wp_kses($subheading, self::allowed_text_html()); ?></div>
                         <div class="Form__Container" data-lp-list-builder>
 
@@ -199,7 +199,7 @@ class LP_List_Builder
     {
         ob_start();
         ?>
-                        <h1 class="Slider__ExpandedHeader"><?php echo esc_html($heading); ?></h1>
+                        <h2 class="Slider__ExpandedHeader"><?php echo esc_html($heading); ?></h2>
                         <div class="Slider__ExpandedSubHeader"><?php echo wp_kses($subheading, self::allowed_text_html()); ?></div>
                         <?php if ( $subscribe_url ) : ?>
                             <a href="<?php echo esc_url($subscribe_url); ?>" class="Slider__ExpandedButton" style="display:inline-block;text-align:center;text-decoration:none;">
