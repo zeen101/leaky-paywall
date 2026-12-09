@@ -876,12 +876,12 @@ function do_leaky_paywall_register_form($atts)
 
 				<p class="form-row first-name">
 					<label for="first_name"><?php printf(esc_attr__('First Name', 'leaky-paywall')); ?> <i class="required">*</i></label>
-					<input type="text" size="20" name="first_name" required value="<?php echo esc_attr($first); ?>" />
+					<input type="text" size="20" id="first_name" name="first_name" required value="<?php echo esc_attr($first); ?>" />
 				</p>
 
 				<p class="form-row last-name">
 					<label for="last_name"><?php printf(esc_attr__('Last Name', 'leaky-paywall')); ?> <i class="required">*</i></label>
-					<input type="text" size="20" name="last_name" required value="<?php echo esc_attr($last); ?>" />
+					<input type="text" size="20" id="last_name" name="last_name" required value="<?php echo esc_attr($last); ?>" />
 				</p>
 
 				<p class="form-row email-address">
