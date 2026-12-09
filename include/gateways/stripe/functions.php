@@ -2247,6 +2247,16 @@ function leaky_paywall_finalize_subscription_from_payment_intent( $pi, $stripe, 
 	$incomplete_id = leaky_paywall_get_incomplete_user_from_email( $cu->email );
 
 	if ( ! $incomplete_id ) {
+		// A recurring signup is finished by the form, which removes the pending
+		// registration, and its transaction carries no PaymentIntent id for the
+		// dedup above to match. The payment_intent.succeeded webhook that follows
+		// lands here with nothing left to do, so only log an error when no
+		// subscriber holds this Stripe customer either.
+		if ( get_leaky_paywall_subscriber_by_subscriber_id( $pi->customer ) ) {
+			leaky_paywall_log( $pi->customer, "stripe {$source} - signup already completed for {$cu->email}, nothing to finalize" );
+			return null;
+		}
+
 		leaky_paywall_log_error( $pi->customer, "stripe {$source} - no incomplete user found for {$cu->email}" );
 		return null;
 	}
