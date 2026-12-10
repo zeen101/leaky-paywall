@@ -3708,6 +3708,44 @@ if (!function_exists('build_leaky_paywall_subscription_levels_row')) {
 	}
 	add_action('leaky_paywall_process_renewal_reminder', 'leaky_paywall_maybe_send_renewal_reminder');
 
+	/**
+	 * Clear the renewal reminder flag when a subscriber's expiration date changes,
+	 * so a renewal, gift or admin edit gets a reminder for the new term.
+	 *
+	 * Runs before the write so the old value can be compared by date: a save that
+	 * only changes the stored format (2026-12-10 vs 2026-12-10 23:59:59) keeps the flag.
+	 *
+	 * @param null|bool $check      Short-circuit value, passed through untouched.
+	 * @param int       $user_id    User ID.
+	 * @param string    $meta_key   Meta key.
+	 * @param mixed     $meta_value New value.
+	 * @return null|bool
+	 */
+	function leaky_paywall_reset_renewal_reminder_flag( $check, $user_id, $meta_key, $meta_value ) {
+		if ( ! preg_match( '/^_issuem_leaky_paywall_(live|test)_expires(_\d+)?$/', $meta_key, $matches ) ) {
+			return $check;
+		}
+
+		$flag_key = '_issuem_leaky_paywall_' . $matches[1] . '_renewal_emailed' . ( isset( $matches[2] ) ? $matches[2] : '' );
+
+		if ( ! get_user_meta( $user_id, $flag_key, true ) ) {
+			return $check;
+		}
+
+		$old_time = strtotime( (string) get_user_meta( $user_id, $meta_key, true ) );
+		$new_time = strtotime( (string) $meta_value );
+		$old_date = $old_time ? gmdate( 'Y-m-d', $old_time ) : '';
+		$new_date = $new_time ? gmdate( 'Y-m-d', $new_time ) : '';
+
+		if ( $old_date !== $new_date ) {
+			delete_user_meta( $user_id, $flag_key );
+		}
+
+		return $check;
+	}
+	add_filter( 'update_user_metadata', 'leaky_paywall_reset_renewal_reminder_flag', 10, 4 );
+	add_filter( 'add_user_metadata', 'leaky_paywall_reset_renewal_reminder_flag', 10, 4 );
+
 
 	/**
 	 * Register the expiration check cron job.
