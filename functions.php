@@ -3702,6 +3702,19 @@ if (!function_exists('build_leaky_paywall_subscription_levels_row')) {
 				continue;
 			}
 
+			/**
+			 * Filters whether to send the renewal reminder to this subscriber.
+			 *
+			 * Extensions that send their own reminder (for example Gift
+			 * Subscriptions) return false so the reader doesn't get two.
+			 *
+			 * @param bool $send    Whether to send. Default true.
+			 * @param int  $user_id Subscriber user ID.
+			 */
+			if (!apply_filters('leaky_paywall_send_renewal_reminder', true, $user_id)) {
+				continue;
+			}
+
 			leaky_paywall_email_subscription_status($user_id, 'renewal_reminder');
 			update_user_meta($user->ID, '_issuem_leaky_paywall_' . $mode . '_renewal_emailed' . $site, current_time('timestamp'));
 		}
