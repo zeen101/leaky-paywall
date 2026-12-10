@@ -1,9 +1,9 @@
 === Leaky Paywall ===
 Contributors: zeen101, layotte, pericson, endocreative
 Requires at least: 5.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.3.9
+Stable tag: 5.3.10
 Tags: paywall, metered paywall, subscription plugin, membership, content restriction
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -188,6 +188,16 @@ It's our name for the wall that asks for an email address before the next articl
 
 == Changelog ==
 
+= 5.3.10 =
+* Improvement: Stripe.js now loads without holding up the page, so pages appear faster, especially on phones. Sites with custom code that calls Stripe() as soon as the page loads can switch back with the leaky_paywall_stripe_script_strategy filter.
+* Improvement: Deleted subscription levels no longer appear in the post Visibility box. A post that already uses a deleted level keeps it, marked "(deleted)", so saving the post doesn't change its access.
+* Improvement: The registration form's first and last name labels now work with screen readers, and the List Builder modal no longer adds extra top-level headings to every page.
+* Improvement: Leaky Paywall's AI abilities now declare the capabilities they require, for WordPress 7.2.
+* Fix: The Renewal Reminder Email is sent again after a subscriber renews, receives a gift or has their expiration date changed. Previously each subscriber only ever received one.
+* Fix: Successful recurring Stripe signups no longer log a "no incomplete user found" error in the debug log.
+* Security: Improved how paywalled content is protected when posts are read through WordPress abilities.
+* Developer: New leaky_paywall_send_renewal_reminder filter to skip the renewal reminder for a subscriber. Gift Subscriptions 3.3.6 uses it so gift readers don't get two reminders.
+
 = 5.3.9 =
 * New: The account page upgrade prompt can be turned off under Settings > General.
 * Fix: List Builder's sign-up form now stays on screen on shorter laptop screens and phones. Previously the Continue button could fall below the bottom of the screen, leaving readers on a blocked page with no visible form.
@@ -214,12 +224,6 @@ It's our name for the wall that asks for an email address before the next articl
 * Improvement: The payment method selector on the registration form has a new tile design, and is hidden when only one payment method is offered. Developers can style it with the --lp-payment-method-* CSS variables and control it with the leaky_paywall_show_payment_method_selector filter.
 * Improvement: The Stripe payment form can be styled with the new leaky_paywall_stripe_elements_appearance and leaky_paywall_stripe_elements_fonts filters.
 * Improvement: List Builder's subheading and terms text now allow line breaks, bold, italics and links.
-
-= 5.3.5 =
-* New: Leaky Paywall can now answer questions from AI assistants connected to your site through the WordPress Abilities API (WordPress 6.9 or later), such as "why can't this reader see paid content?" and "what subscription levels do we sell?". Read-only and admin-only. Turn it on under Settings > General > AI Assistants (off by default).
-* Fix: When a reader's browser blocks the Stripe payment form (cookie settings, a browser extension or a work network), the registration form now explains the problem instead of leaving a Next button that does nothing, and the attempt is recorded in the debug log with the likely cause.
-* Fix: Reading subscribers through the Leaky Paywall REST API no longer changes their status. A subscriber whose expiration date has passed is reported with has_access false and keeps their stored status until their next visit or the daily expiration check.
-* Improvement: Removed an unused Insights reports request handler and its unused scripts.
 
 For older changelog entries, please see the [changelog.txt file](https://plugins.svn.wordpress.org/leaky-paywall/trunk/changelog.txt) delivered with the plugin.
 
