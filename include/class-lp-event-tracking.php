@@ -72,7 +72,8 @@ class LP_Event_Tracking {
 		add_action( 'leaky_paywall_status_transition', array( $this, 'on_status_transition' ), 10, 4 );
 
 		// Payments.
-		add_action( 'leaky_paywall_failed_payment', array( $this, 'on_failed_payment' ), 10, 1 );
+		add_action( 'leaky_paywall_failed_payment', array( $this, 'on_failed_payment' ), 10, 2 );
+		add_action( 'leaky_paywall_stripe_subscription_ended', array( $this, 'on_stripe_subscription_ended' ), 10, 2 );
 		add_action( 'leaky_paywall_stripe_charge_succeeded', array( $this, 'on_payment_succeeded' ), 10, 2 );
 		add_action( 'leaky_paywall_authorizenet_signup', array( $this, 'on_authorizenet_payment' ), 10, 1 );
 		add_action( 'leaky_paywall_after_authorizenet_renewal', array( $this, 'on_authorizenet_renewal' ), 10, 2 );
@@ -477,8 +478,11 @@ class LP_Event_Tracking {
 
 	/**
 	 * Payment failed.
+	 *
+	 * @param WP_User     $user           Subscriber whose payment failed.
+	 * @param object|null $gateway_object The Stripe charge, PaymentIntent or invoice from the webhook, when there is one.
 	 */
-	public function on_failed_payment( $user ) {
+	public function on_failed_payment( $user, $gateway_object = null ) {
 		if ( ! ( $user instanceof WP_User ) ) {
 			return;
 		}
@@ -502,7 +506,121 @@ class LP_Event_Tracking {
 			'plan'     => $subscriber_data['level_name'],
 		);
 
+		if ( is_object( $gateway_object ) && isset( $gateway_object->object ) ) {
+			$properties = array_merge( $properties, $this->stripe_failure_details( $gateway_object ) );
+		}
+
 		$this->send_event( 'Payment Failed', $subscriber_data, $properties );
+	}
+
+	/**
+	 * Why a Stripe payment failed and where it sits in Stripe's retries.
+	 *
+	 * Stripe sends the failure as a charge or PaymentIntent and, for a
+	 * subscription, as an invoice too, in no fixed order. Whichever arrives
+	 * first is the one tracked, so each fetches the other half: the decline
+	 * reason lives on the charge, the retry count on the invoice.
+	 *
+	 * @param object $stripe_object Stripe charge, PaymentIntent or invoice.
+	 * @return array Any of failure_reason, attempt, final_attempt and billing_reason.
+	 */
+	private function stripe_failure_details( $stripe_object ) {
+		$charge  = null;
+		$invoice = null;
+		$reason  = '';
+
+		try {
+			switch ( $stripe_object->object ) {
+				case 'charge':
+					$charge  = $stripe_object;
+					$invoice = ! empty( $stripe_object->invoice ) ? $stripe_object->invoice : null;
+					break;
+				case 'payment_intent':
+					$error   = isset( $stripe_object->last_payment_error ) ? $stripe_object->last_payment_error : null;
+					$reason  = $error ? ( ! empty( $error->decline_code ) ? $error->decline_code : ( isset( $error->code ) ? $error->code : '' ) ) : '';
+					$invoice = ! empty( $stripe_object->invoice ) ? $stripe_object->invoice : null;
+					break;
+				case 'invoice':
+					$invoice = $stripe_object;
+					$charge  = ! empty( $stripe_object->charge ) ? $stripe_object->charge : null;
+					break;
+				default:
+					return array();
+			}
+
+			if ( is_string( $charge ) || is_string( $invoice ) ) {
+				$stripe  = leaky_paywall_initialize_stripe_api();
+				$connect = leaky_paywall_get_stripe_connect_params();
+
+				if ( is_string( $charge ) ) {
+					$charge = $stripe->charges->retrieve( $charge, array(), $connect );
+				}
+
+				if ( is_string( $invoice ) ) {
+					$invoice = $stripe->invoices->retrieve( $invoice, array(), $connect );
+				}
+			}
+		} catch ( \Throwable $th ) {
+			leaky_paywall_log_error( $th->getMessage(), 'lp event tracking - could not read failed payment details' );
+		}
+
+		if ( is_object( $charge ) ) {
+			$reason = ! empty( $charge->outcome->reason ) ? $charge->outcome->reason : ( ! empty( $charge->failure_code ) ? $charge->failure_code : $reason );
+		}
+
+		$details = array();
+
+		if ( $reason ) {
+			$details['failure_reason'] = sanitize_key( $reason );
+		}
+
+		if ( is_object( $invoice ) ) {
+			if ( ! empty( $invoice->attempt_count ) ) {
+				$details['attempt']       = (int) $invoice->attempt_count;
+				$details['final_attempt'] = empty( $invoice->next_payment_attempt );
+			}
+
+			if ( ! empty( $invoice->billing_reason ) ) {
+				$details['billing_reason'] = sanitize_key( $invoice->billing_reason );
+			}
+		}
+
+		return $details;
+	}
+
+	/**
+	 * A Stripe subscription ended: cancelled by the member, or by Stripe after
+	 * its last retry of a failed payment.
+	 *
+	 * @param WP_User $user         Subscriber.
+	 * @param object  $subscription Stripe subscription from the webhook.
+	 */
+	public function on_stripe_subscription_ended( $user, $subscription ) {
+		if ( ! ( $user instanceof WP_User ) || ! is_object( $subscription ) || empty( $subscription->id ) ) {
+			return;
+		}
+
+		// Stripe can send customer.subscription.updated and .deleted for the same end.
+		$transient_key = 'lp_event_subscription_ended_' . md5( $subscription->id );
+		if ( get_transient( $transient_key ) ) {
+			return;
+		}
+		set_transient( $transient_key, 1, DAY_IN_SECONDS );
+
+		$subscriber_data = $this->get_subscriber_data( $user );
+		if ( ! $subscriber_data ) {
+			return;
+		}
+
+		$reason = isset( $subscription->cancellation_details->reason ) ? $subscription->cancellation_details->reason : '';
+
+		$properties = array(
+			'gateway' => 'stripe',
+			'plan'    => $subscriber_data['level_name'],
+			'reason'  => $reason ? sanitize_key( $reason ) : 'unknown',
+		);
+
+		$this->send_event( 'Subscription Ended', $subscriber_data, $properties );
 	}
 
 	/**

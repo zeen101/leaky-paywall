@@ -644,7 +644,7 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 			case 'charge.failed':
 			case 'payment_intent.payment_failed':
 				leaky_paywall_set_subscriber_status( $user->ID, 'deactivated', 'stripe_webhook' );
-				do_action('leaky_paywall_failed_payment', $user);
+				do_action( 'leaky_paywall_failed_payment', $user, $stripe_object );
 				break;
 			case 'charge.refunded':
 				// Stripe sends this for partial refunds too. Only a full refund
@@ -747,7 +747,7 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 
 			case 'invoice.payment_failed':
 				leaky_paywall_set_subscriber_status( $user->ID, 'past_due', 'stripe_webhook' );
-				do_action('leaky_paywall_failed_payment', $user);
+				do_action( 'leaky_paywall_failed_payment', $user, $stripe_object );
 				break;
 
 			case 'customer.subscription.updated':
@@ -763,6 +763,8 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 					$paid_through = leaky_paywall_stripe_canceled_paid_through( $stripe_object );
 
 					$expires_key = '_issuem_leaky_paywall_' . $mode . '_expires' . $site;
+
+					do_action( 'leaky_paywall_stripe_subscription_ended', $user, $stripe_object );
 
 					if ( $paid_through ) {
 						leaky_paywall_set_subscriber_status( $user->ID, 'pending_cancel', 'stripe_webhook' );
@@ -857,6 +859,8 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 				}
 
 				leaky_paywall_set_subscriber_status( $user->ID, 'expired', 'stripe_webhook' );
+
+				do_action( 'leaky_paywall_stripe_subscription_ended', $user, $stripe_object );
 
 				// Only honor current_period_end as a grace window for a voluntary
 				// cancel of a paid period. Involuntary deletions (payment_failed
