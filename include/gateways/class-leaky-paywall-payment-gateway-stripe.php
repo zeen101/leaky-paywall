@@ -215,6 +215,13 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 					leaky_paywall_log_error( $payment_intent_id, 'stripe signup - payment intent does not belong to customer ' . $customer_id . ' for ' . $this->email );
 					$payment_status = 'pending';
 				}
+
+				// The amount was changed after LP created the PaymentIntent, so what
+				// the reader paid is not the price of this level.
+				if ( leaky_paywall_payment_intent_amount_changed( $intent ) ) {
+					leaky_paywall_log_error( $payment_intent_id, 'stripe signup - payment intent amount ' . $intent->amount . ' differs from the ' . $intent->metadata['lp_amount'] . ' it was created for, ' . $this->email . ' starts pending' );
+					$payment_status = 'pending';
+				}
 			} catch ( \Throwable $e ) {
 				leaky_paywall_log_error( $e->getMessage(), 'stripe signup - payment intent status check failed for ' . $this->email );
 
@@ -901,6 +908,12 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 				// also moves a trial to active when it converts. A delayed trial's
 				// setup fee would otherwise end the trial the moment it is paid.
 				if ( ! empty( $stripe_object->invoice ) && 'trial' === lp_get_subscriber_meta( 'payment_status', $user ) ) {
+					break;
+				}
+
+				// A signup held pending because its amount was changed stays pending.
+				if ( leaky_paywall_payment_intent_amount_changed( $stripe_object ) ) {
+					leaky_paywall_log_error( $stripe_object->id, 'stripe webhook - payment_intent.succeeded amount differs from the one it was created for, subscriber not activated' );
 					break;
 				}
 

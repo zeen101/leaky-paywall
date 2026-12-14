@@ -791,6 +791,7 @@ function leaky_paywall_process_user_registration_validation() {
 	);
 
 	$intent_args = leaky_paywall_add_customer_ip_to_stripe_metadata( $intent_args );
+	$intent_args = leaky_paywall_stamp_payment_intent_amount( $intent_args );
 
 	// $intent_params = apply_filters( 'leaky_paywall_payment_intent_params', [], $level );
 

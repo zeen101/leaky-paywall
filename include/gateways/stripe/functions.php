@@ -301,6 +301,7 @@ function leaky_paywall_process_apple_pay() {
 	}
 
 	$data = leaky_paywall_add_customer_ip_to_stripe_metadata( $data );
+	$data = leaky_paywall_stamp_payment_intent_amount( $data );
 
 	try {
 		$payment_intent = $stripe->paymentIntents->create(
@@ -1679,6 +1680,62 @@ function leaky_paywall_add_customer_ip_to_stripe_metadata( array $args ) {
 	return $args;
 }
 
+/**
+ * Record the amount a signup PaymentIntent was created for, in its metadata.
+ *
+ * Access for a one-time level is granted from the PaymentIntent, so its amount
+ * must be the one LP set. Any code holding the secret key can update a
+ * PaymentIntent's amount after it is made, and an extension endpoint that did
+ * so for a visitor sold a $55 level for $2.20. Call this last, after the
+ * args filters, so coupons and other extensions that set the price are
+ * included. leaky_paywall_payment_intent_amount_changed() compares against it.
+ *
+ * @since 5.3.11
+ *
+ * @param array $args Args for paymentIntents->create.
+ * @return array The args with `metadata.lp_amount` added.
+ */
+function leaky_paywall_stamp_payment_intent_amount( array $args ) {
+
+	if ( ! isset( $args['amount'] ) ) {
+		return $args;
+	}
+
+	if ( ! isset( $args['metadata'] ) || ! is_array( $args['metadata'] ) ) {
+		$args['metadata'] = array();
+	}
+
+	$args['metadata']['lp_amount'] = (string) (int) $args['amount'];
+
+	return $args;
+}
+
+/**
+ * Whether a PaymentIntent's amount differs from the one LP created it for.
+ *
+ * PaymentIntents made before 5.3.11, or by an extension or an invoice, carry
+ * no recorded amount and are not checked.
+ *
+ * @since 5.3.11
+ *
+ * @param object $pi Stripe PaymentIntent.
+ * @return bool True when an amount was recorded and the PaymentIntent no longer matches it.
+ */
+function leaky_paywall_payment_intent_amount_changed( $pi ) {
+
+	if ( ! is_object( $pi ) || ! isset( $pi->metadata ) || ! isset( $pi->metadata['lp_amount'] ) ) {
+		return false;
+	}
+
+	$recorded = (string) $pi->metadata['lp_amount'];
+
+	if ( '' === $recorded || ! ctype_digit( $recorded ) ) {
+		return false;
+	}
+
+	return (int) $pi->amount !== (int) $recorded;
+}
+
 
 /**
  * Whether a Stripe subscription is set to cancel, by either field Stripe uses.
@@ -2192,6 +2249,11 @@ function leaky_paywall_finalize_subscription_from_payment_intent( $pi, $stripe, 
 	}
 
 	if ( empty( $pi->customer ) ) {
+		return null;
+	}
+
+	if ( leaky_paywall_payment_intent_amount_changed( $pi ) ) {
+		leaky_paywall_log_error( $pi->id, "stripe {$source} - PI amount {$pi->amount} differs from the {$pi->metadata['lp_amount']} it was created for, not finalized" );
 		return null;
 	}
 
