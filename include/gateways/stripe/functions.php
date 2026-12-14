@@ -1980,6 +1980,15 @@ function leaky_paywall_sync_stripe_subscription( $user ) {
 			// get their expiration pushed forward without a successful payment.
 			$is_payment_valid = in_array( $subscription->status, array( 'active', 'trialing' ), true );
 
+			// A subscription with collection paused stays "active" and Stripe
+			// keeps rolling current_period_end forward, but nothing is charged.
+			// Publishers pause collection to bill a reader by separate invoice
+			// and set the LP expiration by hand; mirroring Stripe's date would
+			// overwrite that on every subscriber page view.
+			if ( ! empty( $subscription->pause_collection ) ) {
+				$is_payment_valid = false;
+			}
+
 			if ( $current_period_end && $is_payment_valid ) {
 				$expires = date_i18n('Y-m-d 23:59:59', $current_period_end);
 				update_user_meta($user->ID, '_issuem_leaky_paywall_' . $mode . '_expires' . $site, $expires);
