@@ -310,6 +310,12 @@
 		var containers = getContentContainers(postId);
 		var leadInElements = parseInt(config.lead_in_elements, 10) || 0;
 
+		// A nag that brings its own teaser (the Lead In extension's custom
+		// lead in) is shown in place of this one, not after it.
+		if (nagContent.indexOf('data-lp-replaces-lead-in') !== -1) {
+			leadInElements = 0;
+		}
+
 		containers.forEach(function (container, index) {
 			var leadIn = getLeadInContent(container, leadInElements);
 
