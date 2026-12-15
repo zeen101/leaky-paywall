@@ -188,8 +188,102 @@
 		return containers;
 	}
 
+	var LEAD_IN_BLOCKS = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'dl', 'blockquote', 'figure', 'table', 'pre', 'img', 'picture', 'video', 'audio', 'iframe'];
+	var LEAD_IN_SKIP = ['script', 'style', 'noscript', 'template', 'svg', 'link', 'meta'];
+	var LEAD_IN_SPACERS = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'];
+
 	/**
-	 * Extract lead-in content from container
+	 * Whether a string has anything but whitespace and non-breaking spaces.
+	 *
+	 * @param {string} text
+	 * @returns {boolean}
+	 */
+	function hasText(text) {
+		return text.replace(/[\s\u00a0]+/g, '') !== '';
+	}
+
+	/**
+	 * Whether an element has text directly inside it, not only in its children.
+	 *
+	 * @param {Element} el
+	 * @returns {boolean}
+	 */
+	function hasOwnText(el) {
+		for (var i = 0; i < el.childNodes.length; i++) {
+			if (el.childNodes[i].nodeType === 3 && hasText(el.childNodes[i].nodeValue)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether a block is an empty spacer: no text, and nothing in it but line breaks.
+	 *
+	 * @param {Element} el
+	 * @returns {boolean}
+	 */
+	function isBlank(el) {
+		if (LEAD_IN_SPACERS.indexOf(el.tagName.toLowerCase()) === -1 || hasText(el.textContent)) {
+			return false;
+		}
+		var inner = el.getElementsByTagName('*');
+		for (var i = 0; i < inner.length; i++) {
+			if (inner[i].tagName.toLowerCase() !== 'br') {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Walk an element's children in reading order, counting content blocks,
+	 * and remove everything after the block that uses up the count.
+	 * Mirrors leaky_paywall_prune_lead_in() in functions.php.
+	 *
+	 * @param {Element} parent
+	 * @param {{remaining: number}} state
+	 * @returns {boolean} Whether the cut was made inside this element.
+	 */
+	function pruneLeadIn(parent, state) {
+		var children = Array.prototype.slice.call(parent.childNodes);
+		var cut = false;
+
+		for (var i = 0; i < children.length; i++) {
+			var node = children[i];
+
+			if (cut) {
+				parent.removeChild(node);
+				continue;
+			}
+
+			if (node.nodeType !== 1) {
+				continue;
+			}
+
+			var tag = node.tagName.toLowerCase();
+
+			if (LEAD_IN_SKIP.indexOf(tag) !== -1) {
+				continue;
+			}
+
+			if (LEAD_IN_BLOCKS.indexOf(tag) !== -1 || hasOwnText(node)) {
+				if (!isBlank(node) && --state.remaining <= 0) {
+					cut = true;
+				}
+				continue;
+			}
+
+			cut = pruneLeadIn(node, state);
+		}
+
+		return cut;
+	}
+
+	/**
+	 * Extract lead-in content from container: everything up to and including
+	 * its Nth content block (paragraph, heading, list, image...), wherever it
+	 * sits, with the containers around it kept.
 	 *
 	 * @param {Element} container
 	 * @param {number} numElements
@@ -200,14 +294,10 @@
 			return '';
 		}
 
-		var children = container.children;
-		var leadIn = '';
+		var clone = container.cloneNode(true);
+		pruneLeadIn(clone, { remaining: numElements });
 
-		for (var i = 0; i < Math.min(numElements, children.length); i++) {
-			leadIn += children[i].outerHTML;
-		}
-
-		return leadIn;
+		return hasText(clone.innerHTML) ? clone.innerHTML : '';
 	}
 
 	/**

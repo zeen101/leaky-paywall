@@ -808,7 +808,7 @@ class Leaky_Paywall_Settings
 					<td>
 						<input type="number" id="lead_in_elements" class="small-text" name="lead_in_elements" min="0" value="<?php echo esc_attr($settings['lead_in_elements']); ?>">
 						<p class="description">
-							<?php esc_html_e('Number of HTML elements (paragraphs, images, etc.) to show before displaying the subscribe nag. Set to 0 to show only the nag.', 'leaky-paywall'); ?>
+							<?php esc_html_e('Number of paragraphs, headings, images or other content blocks to show before the subscribe nag, counted wherever they sit in the layout. Set to 0 to show only the nag.', 'leaky-paywall'); ?>
 						</p>
 					</td>
 				</tr>

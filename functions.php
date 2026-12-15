@@ -635,16 +635,22 @@ function leaky_paywall_get_lead_in_elements() {
 }
 
 /**
- * The first top-level elements of a post's HTML.
+ * The start of a post's HTML, up to and including its Nth content block.
  *
- * The server-side match for getLeadInContent() in leaky-paywall-check.js,
- * which keeps the first children of the content container. Text between
- * elements is skipped there too.
+ * Paragraphs, headings, lists, images and the like are counted wherever
+ * they sit, so a page builder that wraps the whole article in one
+ * container (Elementor, Beaver Builder, a block-editor Group) shows a
+ * short teaser rather than the whole article. Everything after the Nth
+ * block is removed and the containers around it are kept, so the teaser
+ * keeps the builder's styling.
+ *
+ * The server-side match for getLeadInContent() in leaky-paywall-check.js.
  *
  * @since 5.2.2
+ * @since 5.3.11 Counts content blocks inside containers, not top-level elements.
  *
  * @param string $html  Rendered post content.
- * @param int    $count How many elements to keep.
+ * @param int    $count How many content blocks to keep.
  * @return string
  */
 function leaky_paywall_get_lead_in_html( $html, $count ) {
@@ -670,23 +676,121 @@ function leaky_paywall_get_lead_in_html( $html, $count ) {
 		return '';
 	}
 
+	$remaining = $count;
+	leaky_paywall_prune_lead_in( $body, $remaining );
+
 	$lead_in = '';
-	$kept    = 0;
 
 	foreach ( $body->childNodes as $node ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
-
-		if ( XML_ELEMENT_NODE !== $node->nodeType ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
-			continue;
-		}
-
 		$lead_in .= $doc->saveHTML( $node );
-
-		if ( ++$kept >= $count ) {
-			break;
-		}
 	}
 
 	return $lead_in;
+}
+
+/**
+ * Walk a node's children in reading order, counting content blocks, and
+ * remove everything after the block that brings $remaining to zero.
+ *
+ * A content block is a paragraph, heading, list, image or similar, or any
+ * other element with text of its own (a builder's bare-text widget). It is
+ * counted once and not entered. Other elements are containers: entered,
+ * not counted. Scripts, styles and SVG are neither, and stay where they are.
+ * Blank spacer paragraphs are kept but not counted.
+ *
+ * Mirrors pruneLeadIn() in leaky-paywall-check.js.
+ *
+ * @since 5.3.11
+ *
+ * @param DOMNode $node      Node whose children to walk.
+ * @param int     $remaining Blocks still to keep. Reaches 0 once the cut is made.
+ * @return bool Whether the cut was made inside this node.
+ */
+function leaky_paywall_prune_lead_in( $node, &$remaining ) {
+
+	$blocks = array( 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'dl', 'blockquote', 'figure', 'table', 'pre', 'img', 'picture', 'video', 'audio', 'iframe' );
+	$skip   = array( 'script', 'style', 'noscript', 'template', 'svg', 'link', 'meta' );
+	$cut    = false;
+
+	// A copy, since nodes are removed while walking.
+	$children = iterator_to_array( $node->childNodes ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+
+	foreach ( $children as $child ) {
+
+		if ( $cut ) {
+			$node->removeChild( $child );
+			continue;
+		}
+
+		if ( XML_ELEMENT_NODE !== $child->nodeType ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+			continue;
+		}
+
+		$tag = strtolower( $child->nodeName ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+
+		if ( in_array( $tag, $skip, true ) ) {
+			continue;
+		}
+
+		if ( in_array( $tag, $blocks, true ) || leaky_paywall_lead_in_has_own_text( $child ) ) {
+
+			if ( ! leaky_paywall_lead_in_is_blank( $child ) && --$remaining <= 0 ) {
+				$cut = true;
+			}
+
+			continue;
+		}
+
+		$cut = leaky_paywall_prune_lead_in( $child, $remaining );
+	}
+
+	return $cut;
+}
+
+/**
+ * Whether an element has text directly inside it, not only in its children.
+ *
+ * @since 5.3.11
+ *
+ * @param DOMNode $node Element.
+ * @return bool
+ */
+function leaky_paywall_lead_in_has_own_text( $node ) {
+
+	foreach ( $node->childNodes as $child ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+		if ( XML_TEXT_NODE === $child->nodeType && '' !== preg_replace( '/[\s\x{00A0}]+/u', '', $child->textContent ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Whether a block is an empty spacer: no text, and nothing in it but line breaks.
+ *
+ * @since 5.3.11
+ *
+ * @param DOMNode $node Element.
+ * @return bool
+ */
+function leaky_paywall_lead_in_is_blank( $node ) {
+
+	if ( ! in_array( strtolower( $node->nodeName ), array( 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div' ), true ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+		return false;
+	}
+
+	if ( '' !== preg_replace( '/[\s\x{00A0}]+/u', '', $node->textContent ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+		return false;
+	}
+
+	foreach ( $node->getElementsByTagName( '*' ) as $child ) {
+		if ( 'br' !== strtolower( $child->nodeName ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
+			return false;
+		}
+	}
+
+	return true;
 }
 
 /**
