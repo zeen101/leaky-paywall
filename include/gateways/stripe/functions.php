@@ -1711,6 +1711,27 @@ function leaky_paywall_stamp_payment_intent_amount( array $args ) {
 }
 
 /**
+ * The amount LP recorded on a PaymentIntent when it created it.
+ *
+ * Read as a property: a PaymentIntent from the API is a StripeObject, but one
+ * from a webhook event is a plain object, and only the first can be read as
+ * an array.
+ *
+ * @since 5.3.11
+ *
+ * @param object $pi Stripe PaymentIntent.
+ * @return string The recorded amount, or '' when none was recorded.
+ */
+function leaky_paywall_payment_intent_recorded_amount( $pi ) {
+
+	if ( ! is_object( $pi ) || ! isset( $pi->metadata ) || ! is_object( $pi->metadata ) || ! isset( $pi->metadata->lp_amount ) ) {
+		return '';
+	}
+
+	return (string) $pi->metadata->lp_amount;
+}
+
+/**
  * Whether a PaymentIntent's amount differs from the one LP created it for.
  *
  * PaymentIntents made before 5.3.11, or by an extension or an invoice, carry
@@ -1723,11 +1744,7 @@ function leaky_paywall_stamp_payment_intent_amount( array $args ) {
  */
 function leaky_paywall_payment_intent_amount_changed( $pi ) {
 
-	if ( ! is_object( $pi ) || ! isset( $pi->metadata ) || ! isset( $pi->metadata['lp_amount'] ) ) {
-		return false;
-	}
-
-	$recorded = (string) $pi->metadata['lp_amount'];
+	$recorded = leaky_paywall_payment_intent_recorded_amount( $pi );
 
 	if ( '' === $recorded || ! ctype_digit( $recorded ) ) {
 		return false;
@@ -2262,7 +2279,7 @@ function leaky_paywall_finalize_subscription_from_payment_intent( $pi, $stripe, 
 	}
 
 	if ( leaky_paywall_payment_intent_amount_changed( $pi ) ) {
-		leaky_paywall_log_error( $pi->id, "stripe {$source} - PI amount {$pi->amount} differs from the {$pi->metadata['lp_amount']} it was created for, not finalized" );
+		leaky_paywall_log_error( $pi->id, "stripe {$source} - PI amount {$pi->amount} differs from the " . leaky_paywall_payment_intent_recorded_amount( $pi ) . " it was created for, not finalized" );
 		return null;
 	}
 

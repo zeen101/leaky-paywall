@@ -219,7 +219,7 @@ class Leaky_Paywall_Payment_Gateway_Stripe extends Leaky_Paywall_Payment_Gateway
 				// The amount was changed after LP created the PaymentIntent, so what
 				// the reader paid is not the price of this level.
 				if ( leaky_paywall_payment_intent_amount_changed( $intent ) ) {
-					leaky_paywall_log_error( $payment_intent_id, 'stripe signup - payment intent amount ' . $intent->amount . ' differs from the ' . $intent->metadata['lp_amount'] . ' it was created for, ' . $this->email . ' starts pending' );
+					leaky_paywall_log_error( $payment_intent_id, 'stripe signup - payment intent amount ' . $intent->amount . ' differs from the ' . leaky_paywall_payment_intent_recorded_amount( $intent ) . ' it was created for, ' . $this->email . ' starts pending' );
 					$payment_status = 'pending';
 				}
 			} catch ( \Throwable $e ) {
