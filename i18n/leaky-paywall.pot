@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leaky Paywall 5.3.10\n"
+"Project-Id-Version: Leaky Paywall 5.3.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/leaky-paywall\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T18:31:20+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:54:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: leaky-paywall\n"
@@ -18,7 +18,7 @@ msgstr ""
 #. Author of the plugin
 #: leaky-paywall.php
 #: class.php:354
-#: functions.php:6036
+#: functions.php:6140
 #: include/admin/config-notices.php:296
 #: include/admin/extensions-page.php:133
 #: include/admin/license-page.php:120
@@ -62,21 +62,21 @@ msgid "Dashboard"
 msgstr ""
 
 #: class.php:358
-#: functions.php:5444
-#: functions.php:6047
+#: functions.php:5548
+#: functions.php:6151
 #: include/admin/dashboard/dashboard.php:356
 msgid "Settings"
 msgstr ""
 
 #: class.php:360
-#: functions.php:6060
+#: functions.php:6164
 #: include/admin/dashboard-widgets.php:298
 #: include/admin/dashboard/dashboard.php:358
 msgid "Subscribers"
 msgstr ""
 
 #: class.php:362
-#: functions.php:6074
+#: functions.php:6178
 #: include/admin/dashboard-widgets.php:300
 #: include/admin/dashboard/dashboard.php:360
 #: include/admin/lp-transaction.php:75
@@ -84,20 +84,20 @@ msgid "Transactions"
 msgstr ""
 
 #: class.php:365
-#: functions.php:6088
+#: functions.php:6192
 #: include/admin/tools/tools.php:53
 msgid "Tools"
 msgstr ""
 
 #: class.php:368
-#: functions.php:5478
-#: functions.php:6102
+#: functions.php:5582
+#: functions.php:6206
 #: include/admin/extensions-page.php:137
 msgid "Extensions"
 msgstr ""
 
 #: class.php:371
-#: functions.php:5445
+#: functions.php:5549
 #: include/admin/license-page.php:124
 msgid "License"
 msgstr ""
@@ -318,7 +318,7 @@ msgstr ""
 #: include/admin/subscribers/subscriber.php:628
 #: include/admin/subscribers/subscriber.php:945
 #: include/admin/tools/tools.php:263
-#: include/registration-functions.php:1380
+#: include/registration-functions.php:1381
 #: shortcodes.php:333
 #: templates/shortcode-account.php:294
 msgid "Payment Method"
@@ -418,225 +418,225 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: functions.php:839
+#: functions.php:943
 msgid "Read the full article"
 msgstr ""
 
 #. Translators: %s - error message
-#: functions.php:1636
+#: functions.php:1740
 #, php-format
 msgid "Error processing request: %s"
 msgstr ""
 
-#: functions.php:2168
-#: functions.php:3493
+#: functions.php:2272
+#: functions.php:3597
 #: include/admin/lp-transaction.php:314
 #: include/admin/settings/settings.php:1801
 #: include/admin/subscribers/class-lp-subscriber-list-table.php:602
 msgid "Free Registration"
 msgstr ""
 
-#: functions.php:2172
+#: functions.php:2276
 msgid "Manually Added"
 msgstr ""
 
-#: functions.php:2504
+#: functions.php:2608
 msgid "Direct Sign Up Link"
 msgstr ""
 
-#: functions.php:2516
+#: functions.php:2620
 msgid "Subscription Level Name"
 msgstr ""
 
-#: functions.php:2525
+#: functions.php:2629
 msgid "Subscribe Card Description"
 msgstr ""
 
-#: functions.php:2529
+#: functions.php:2633
 msgid "If entered, this will replace the auto-generated access description on the subscribe cards. HTML allowed."
 msgstr ""
 
-#: functions.php:2535
+#: functions.php:2639
 msgid "Registration Form Description"
 msgstr ""
 
-#: functions.php:2539
+#: functions.php:2643
 msgid "If entered, this will replace the auto-generated content access description on the registration form. HTML allowed."
 msgstr ""
 
-#: functions.php:2548
-#: functions.php:2580
+#: functions.php:2652
+#: functions.php:2684
 msgid "Recurring"
 msgstr ""
 
-#: functions.php:2585
+#: functions.php:2689
 msgid "Enable recurring payments"
 msgstr ""
 
-#: functions.php:2586
+#: functions.php:2690
 msgid "Pro"
 msgstr ""
 
-#: functions.php:2589
+#: functions.php:2693
 msgid "Upgrade to Pro to enable recurring subscription payments."
 msgstr ""
 
-#: functions.php:2599
+#: functions.php:2703
 msgid "Subscription Price"
 msgstr ""
 
-#: functions.php:2603
+#: functions.php:2707
 msgid "0 for Free Subscriptions"
 msgstr ""
 
-#: functions.php:2609
+#: functions.php:2713
 msgid "Subscription Length"
 msgstr ""
 
-#: functions.php:2613
+#: functions.php:2717
 #: shortcodes.php:663
 msgid "Forever"
 msgstr ""
 
-#: functions.php:2614
+#: functions.php:2718
 msgid "Limited for..."
 msgstr ""
 
-#: functions.php:2628
+#: functions.php:2732
 #: include/admin/settings/settings.php:655
 msgid "Day(s)"
 msgstr ""
 
-#: functions.php:2629
+#: functions.php:2733
 #: include/admin/settings/settings.php:656
 msgid "Week(s)"
 msgstr ""
 
-#: functions.php:2630
+#: functions.php:2734
 #: include/admin/settings/settings.php:657
 msgid "Month(s)"
 msgstr ""
 
-#: functions.php:2631
+#: functions.php:2735
 #: include/admin/settings/settings.php:658
 msgid "Year(s)"
 msgstr ""
 
-#: functions.php:2638
+#: functions.php:2742
 msgid "Access Options"
 msgstr ""
 
-#: functions.php:2670
+#: functions.php:2774
 msgid "+ Add Access Option"
 msgstr ""
 
-#: functions.php:2674
+#: functions.php:2778
 msgid "Post Types that are not native the to the site currently being viewed are marked with an asterisk."
 msgstr ""
 
-#: functions.php:2679
+#: functions.php:2783
 msgid "Access processed from top to bottom. Set limit to 0 to block access."
 msgstr ""
 
-#: functions.php:2685
+#: functions.php:2789
 msgid "Hide Subscribe Card"
 msgstr ""
 
-#: functions.php:2688
+#: functions.php:2792
 msgid "Do not display subscribe card on subscribe page"
 msgstr ""
 
-#: functions.php:2694
+#: functions.php:2798
 msgid "Hide Registration Form"
 msgstr ""
 
-#: functions.php:2697
+#: functions.php:2801
 msgid "Disable the direct sign up link for this level, but still allow manual assignment."
 msgstr ""
 
-#: functions.php:2705
+#: functions.php:2809
 #: include/admin/subscribers/subscriber.php:857
 msgid "Site"
 msgstr ""
 
-#: functions.php:2711
+#: functions.php:2815
 msgid "All Sites"
 msgstr ""
 
-#: functions.php:2801
+#: functions.php:2905
 msgid "Unlimited"
 msgstr ""
 
-#: functions.php:2802
+#: functions.php:2906
 msgid "Limit to..."
 msgstr ""
 
-#: functions.php:2813
+#: functions.php:2917
 msgid "#"
 msgstr ""
 
 #. translators: %s: number of terms in the taxonomy
-#: functions.php:3028
+#: functions.php:3132
 #, php-format
 msgid "Too many terms to list (%s)"
 msgstr ""
 
-#: functions.php:3058
-#: functions.php:3111
+#: functions.php:3162
+#: functions.php:3215
 #: include/admin/settings/settings.php:1873
 msgid "Failed Security Check"
 msgstr ""
 
-#: functions.php:3220
+#: functions.php:3324
 msgid "Subscription Options"
 msgstr ""
 
-#: functions.php:3262
+#: functions.php:3366
 msgid "Your Current Level"
 msgstr ""
 
 #. Translators: %1$s - name, %2$s - post type name
-#: functions.php:3292
+#: functions.php:3396
 #, php-format
 msgid "Unlimited %1$s %2$s"
 msgstr ""
 
 #. Translators: %1$s - allowed value, %2$s - name, %3$s - post type name
-#: functions.php:3298
+#: functions.php:3402
 #, php-format
 msgid "Access %1$s %2$s %3$s*"
 msgstr ""
 
 #. Translators: %s - type of post object
-#: functions.php:3310
+#: functions.php:3414
 #, php-format
 msgid "Unlimited %s"
 msgstr ""
 
 #. Translators: %1$s - allowed value, %2$s - post type name
-#: functions.php:3316
+#: functions.php:3420
 #, php-format
 msgid "Access %1$s %2$s*"
 msgstr ""
 
-#: functions.php:3333
+#: functions.php:3437
 msgid "(recurring)"
 msgstr ""
 
 #. Translators: %1$s - display price, %2$s - interval
-#: functions.php:3337
+#: functions.php:3441
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
 #. Translators: %s - trial period days
-#: functions.php:3343
+#: functions.php:3447
 #, php-format
 msgid "Free for the first %s day(s)"
 msgstr ""
 
-#: functions.php:3346
-#: functions.php:5674
+#: functions.php:3450
+#: functions.php:5778
 #: include/admin/dashboard-widgets.php:201
 #: include/admin/dashboard/dashboard.php:445
 #: include/admin/lp-transaction.php:574
@@ -644,1050 +644,1050 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: functions.php:3361
+#: functions.php:3465
 msgid "Your Current Subscription"
 msgstr ""
 
-#: functions.php:3478
+#: functions.php:3582
 msgid "Lost Password?"
 msgstr ""
 
-#: functions.php:3490
+#: functions.php:3594
 #: include/admin/lp-transaction.php:313
 #: include/admin/subscribers/class-lp-subscriber-list-table.php:601
 #: include/emails/receipt-tags.php:60
 msgid "Manual"
 msgstr ""
 
-#: functions.php:3491
+#: functions.php:3595
 #: include/admin/lp-transaction.php:310
 #: include/admin/subscribers/class-lp-subscriber-list-table.php:598
 msgid "Stripe"
 msgstr ""
 
-#: functions.php:3492
+#: functions.php:3596
 #: include/admin/lp-transaction.php:312
 #: include/gateways/class-leaky-paywall-payment-gateways.php:92
 msgid "PayPal Standard"
 msgstr ""
 
-#: functions.php:3509
+#: functions.php:3613
 msgid "for life"
 msgstr ""
 
-#: functions.php:3518
-#: functions.php:6543
+#: functions.php:3622
+#: functions.php:6647
 msgid "day"
 msgstr ""
 
-#: functions.php:3521
-#: functions.php:6541
+#: functions.php:3625
+#: functions.php:6645
 msgid "days"
 msgstr ""
 
-#: functions.php:3524
-#: functions.php:6551
+#: functions.php:3628
+#: functions.php:6655
 msgid "week"
 msgstr ""
 
-#: functions.php:3527
-#: functions.php:6549
+#: functions.php:3631
+#: functions.php:6653
 msgid "weeks"
 msgstr ""
 
-#: functions.php:3530
-#: functions.php:6559
+#: functions.php:3634
+#: functions.php:6663
 msgid "month"
 msgstr ""
 
-#: functions.php:3533
-#: functions.php:6557
+#: functions.php:3637
+#: functions.php:6661
 msgid "months"
 msgstr ""
 
-#: functions.php:3536
-#: functions.php:6567
+#: functions.php:3640
+#: functions.php:6671
 msgid "year"
 msgstr ""
 
-#: functions.php:3539
-#: functions.php:6565
+#: functions.php:3643
+#: functions.php:6669
 msgid "years"
 msgstr ""
 
-#: functions.php:3547
-#: functions.php:3549
+#: functions.php:3651
+#: functions.php:3653
 msgid "every"
 msgstr ""
 
-#: functions.php:4301
+#: functions.php:4405
 msgid "UAE dirham"
 msgstr ""
 
-#: functions.php:4302
+#: functions.php:4406
 msgid "UAE"
 msgstr ""
 
-#: functions.php:4306
+#: functions.php:4410
 msgid "Afghan afghani"
 msgstr ""
 
-#: functions.php:4307
+#: functions.php:4411
 msgid "Afghanistan"
 msgstr ""
 
-#: functions.php:4311
+#: functions.php:4415
 msgid "Albanian lek"
 msgstr ""
 
-#: functions.php:4312
+#: functions.php:4416
 msgid "Albania"
 msgstr ""
 
-#: functions.php:4316
+#: functions.php:4420
 msgid "Armenian dram"
 msgstr ""
 
-#: functions.php:4317
+#: functions.php:4421
 msgid "Armenia"
 msgstr ""
 
-#: functions.php:4321
+#: functions.php:4425
 msgid "Netherlands Antillean gulden"
 msgstr ""
 
-#: functions.php:4322
+#: functions.php:4426
 msgid "Netherlands"
 msgstr ""
 
-#: functions.php:4326
+#: functions.php:4430
 msgid "Angolan kwanza"
 msgstr ""
 
-#: functions.php:4327
+#: functions.php:4431
 msgid "Angolia"
 msgstr ""
 
-#: functions.php:4331
+#: functions.php:4435
 msgid "Argentine peso"
 msgstr ""
 
-#: functions.php:4332
+#: functions.php:4436
 msgid "Argentina"
 msgstr ""
 
-#: functions.php:4336
+#: functions.php:4440
 msgid "Australian dollar"
 msgstr ""
 
-#: functions.php:4337
+#: functions.php:4441
 msgid "Australia"
 msgstr ""
 
-#: functions.php:4341
+#: functions.php:4445
 msgid "Aruban florin"
 msgstr ""
 
-#: functions.php:4342
+#: functions.php:4446
 msgid "Aruba"
 msgstr ""
 
-#: functions.php:4346
+#: functions.php:4450
 msgid "Azerbaijani manat"
 msgstr ""
 
-#: functions.php:4347
+#: functions.php:4451
 msgid "Azerbaij"
 msgstr ""
 
-#: functions.php:4351
+#: functions.php:4455
 msgid "Bosnia and Herzegovina konvertibilna marka"
 msgstr ""
 
-#: functions.php:4352
+#: functions.php:4456
 msgid "Bosnia"
 msgstr ""
 
-#: functions.php:4356
+#: functions.php:4460
 msgid "Barbadian dollar"
 msgstr ""
 
-#: functions.php:4357
+#: functions.php:4461
 msgid "Barbadian"
 msgstr ""
 
-#: functions.php:4361
+#: functions.php:4465
 msgid "Bangladeshi taka"
 msgstr ""
 
-#: functions.php:4362
+#: functions.php:4466
 msgid "Bangladesh"
 msgstr ""
 
-#: functions.php:4366
+#: functions.php:4470
 msgid "Bulgarian lev"
 msgstr ""
 
-#: functions.php:4367
+#: functions.php:4471
 msgid "Bulgaria"
 msgstr ""
 
-#: functions.php:4371
+#: functions.php:4475
 msgid "Burundi franc"
 msgstr ""
 
-#: functions.php:4372
+#: functions.php:4476
 msgid "Burundi"
 msgstr ""
 
-#: functions.php:4376
+#: functions.php:4480
 msgid "Bermudian dollar"
 msgstr ""
 
-#: functions.php:4377
+#: functions.php:4481
 msgid "Bermuda"
 msgstr ""
 
-#: functions.php:4381
+#: functions.php:4485
 msgid "Brunei dollar"
 msgstr ""
 
-#: functions.php:4382
+#: functions.php:4486
 msgid "Brunei"
 msgstr ""
 
-#: functions.php:4386
+#: functions.php:4490
 msgid "Bolivian boliviano"
 msgstr ""
 
-#: functions.php:4387
+#: functions.php:4491
 msgid "Bolivia"
 msgstr ""
 
-#: functions.php:4391
+#: functions.php:4495
 msgid "Brazilian real"
 msgstr ""
 
-#: functions.php:4392
+#: functions.php:4496
 msgid "Brazil"
 msgstr ""
 
-#: functions.php:4396
+#: functions.php:4500
 msgid "Bahamian dollar"
 msgstr ""
 
-#: functions.php:4397
+#: functions.php:4501
 msgid "Bahamas"
 msgstr ""
 
-#: functions.php:4401
+#: functions.php:4505
 msgid "Botswana pula"
 msgstr ""
 
-#: functions.php:4402
+#: functions.php:4506
 msgid "Botswana"
 msgstr ""
 
-#: functions.php:4406
+#: functions.php:4510
 msgid "Belize dollar"
 msgstr ""
 
-#: functions.php:4407
+#: functions.php:4511
 msgid "Belize"
 msgstr ""
 
-#: functions.php:4411
+#: functions.php:4515
 msgid "Canadian dollar"
 msgstr ""
 
-#: functions.php:4412
+#: functions.php:4516
 msgid "Canada"
 msgstr ""
 
-#: functions.php:4416
+#: functions.php:4520
 msgid "Congolese franc"
 msgstr ""
 
-#: functions.php:4417
+#: functions.php:4521
 msgid "Congo"
 msgstr ""
 
-#: functions.php:4421
+#: functions.php:4525
 msgid "Swiss franc"
 msgstr ""
 
-#: functions.php:4422
+#: functions.php:4526
 msgid "Switzerland"
 msgstr ""
 
-#: functions.php:4426
+#: functions.php:4530
 msgid "Chilean peso"
 msgstr ""
 
-#: functions.php:4427
+#: functions.php:4531
 msgid "Chili"
 msgstr ""
 
-#: functions.php:4431
+#: functions.php:4535
 msgid "Chinese Yuan Renminbi"
 msgstr ""
 
-#: functions.php:4432
+#: functions.php:4536
 msgid "Chinese Yuan"
 msgstr ""
 
-#: functions.php:4436
+#: functions.php:4540
 msgid "Colombian peso"
 msgstr ""
 
-#: functions.php:4437
+#: functions.php:4541
 msgid "Colombia"
 msgstr ""
 
-#: functions.php:4441
+#: functions.php:4545
 msgid "Costa Rican colon"
 msgstr ""
 
-#: functions.php:4442
+#: functions.php:4546
 msgid "Costa Rica"
 msgstr ""
 
-#: functions.php:4446
+#: functions.php:4550
 msgid "Cape Verdean escudo"
 msgstr ""
 
-#: functions.php:4447
+#: functions.php:4551
 msgid "Cape Verde"
 msgstr ""
 
-#: functions.php:4451
+#: functions.php:4555
 msgid "Czech koruna"
 msgstr ""
 
-#: functions.php:4452
+#: functions.php:4556
 msgid "Czech"
 msgstr ""
 
-#: functions.php:4456
+#: functions.php:4560
 msgid "Djiboutian franc"
 msgstr ""
 
-#: functions.php:4457
+#: functions.php:4561
 msgid "Djibouti"
 msgstr ""
 
-#: functions.php:4461
+#: functions.php:4565
 msgid "Danish krone"
 msgstr ""
 
-#: functions.php:4462
+#: functions.php:4566
 msgid "Danish"
 msgstr ""
 
-#: functions.php:4466
+#: functions.php:4570
 msgid "Dominican peso"
 msgstr ""
 
-#: functions.php:4467
+#: functions.php:4571
 msgid "Dominican Republic"
 msgstr ""
 
-#: functions.php:4471
+#: functions.php:4575
 msgid "Algerian dinar"
 msgstr ""
 
-#: functions.php:4472
+#: functions.php:4576
 msgid "Algeria"
 msgstr ""
 
-#: functions.php:4476
+#: functions.php:4580
 msgid "Estonian kroon"
 msgstr ""
 
-#: functions.php:4477
+#: functions.php:4581
 msgid "Estonia"
 msgstr ""
 
-#: functions.php:4481
+#: functions.php:4585
 msgid "Egyptian pound"
 msgstr ""
 
-#: functions.php:4482
+#: functions.php:4586
 msgid "Egypt"
 msgstr ""
 
-#: functions.php:4486
+#: functions.php:4590
 msgid "Ethiopian birr"
 msgstr ""
 
-#: functions.php:4487
+#: functions.php:4591
 msgid "Ethiopia"
 msgstr ""
 
-#: functions.php:4491
+#: functions.php:4595
 msgid "European Euro"
 msgstr ""
 
-#: functions.php:4492
+#: functions.php:4596
 msgid "Euro"
 msgstr ""
 
-#: functions.php:4496
+#: functions.php:4600
 msgid "Fijian dollar"
 msgstr ""
 
-#: functions.php:4497
+#: functions.php:4601
 msgid "Fiji"
 msgstr ""
 
-#: functions.php:4501
+#: functions.php:4605
 msgid "Falkland Islands pound"
 msgstr ""
 
-#: functions.php:4502
+#: functions.php:4606
 msgid "Falkland Islands"
 msgstr ""
 
-#: functions.php:4506
+#: functions.php:4610
 msgid "British pound"
 msgstr ""
 
-#: functions.php:4507
+#: functions.php:4611
 msgid "Great Britian"
 msgstr ""
 
-#: functions.php:4511
+#: functions.php:4615
 msgid "Georgian lari"
 msgstr ""
 
-#: functions.php:4512
+#: functions.php:4616
 msgid "Georgia"
 msgstr ""
 
-#: functions.php:4516
+#: functions.php:4620
 msgid "Gibraltar pound"
 msgstr ""
 
-#: functions.php:4517
+#: functions.php:4621
 msgid "Gibraltar"
 msgstr ""
 
-#: functions.php:4521
+#: functions.php:4625
 msgid "Gambian dalasi"
 msgstr ""
 
-#: functions.php:4522
+#: functions.php:4626
 msgid "Gambia"
 msgstr ""
 
-#: functions.php:4526
+#: functions.php:4630
 msgid "Guinean franc"
 msgstr ""
 
-#: functions.php:4527
+#: functions.php:4631
 msgid "Guinea"
 msgstr ""
 
-#: functions.php:4531
+#: functions.php:4635
 msgid "Guatemalan quetzal"
 msgstr ""
 
-#: functions.php:4532
+#: functions.php:4636
 msgid "Guatemala"
 msgstr ""
 
-#: functions.php:4536
+#: functions.php:4640
 msgid "Guyanese dollar"
 msgstr ""
 
-#: functions.php:4537
+#: functions.php:4641
 msgid "Guyanese"
 msgstr ""
 
-#: functions.php:4541
+#: functions.php:4645
 msgid "Hong Kong dollar"
 msgstr ""
 
-#: functions.php:4542
+#: functions.php:4646
 msgid "Hong Kong"
 msgstr ""
 
-#: functions.php:4546
+#: functions.php:4650
 msgid "Honduran lempira"
 msgstr ""
 
-#: functions.php:4547
+#: functions.php:4651
 msgid "Honduras"
 msgstr ""
 
-#: functions.php:4551
+#: functions.php:4655
 msgid "Croatian kuna"
 msgstr ""
 
-#: functions.php:4552
+#: functions.php:4656
 msgid "Croatia"
 msgstr ""
 
-#: functions.php:4556
+#: functions.php:4660
 msgid "Haitian gourde"
 msgstr ""
 
-#: functions.php:4557
+#: functions.php:4661
 msgid "Haiti"
 msgstr ""
 
-#: functions.php:4561
+#: functions.php:4665
 msgid "Hungarian forint"
 msgstr ""
 
-#: functions.php:4562
+#: functions.php:4666
 msgid "Hungary"
 msgstr ""
 
-#: functions.php:4566
+#: functions.php:4670
 msgid "Indonesian rupiah"
 msgstr ""
 
-#: functions.php:4567
+#: functions.php:4671
 msgid "Idonesia"
 msgstr ""
 
-#: functions.php:4571
+#: functions.php:4675
 msgid "Israeli new sheqel"
 msgstr ""
 
-#: functions.php:4572
+#: functions.php:4676
 msgid "Israel"
 msgstr ""
 
-#: functions.php:4576
+#: functions.php:4680
 msgid "Indian rupee"
 msgstr ""
 
-#: functions.php:4577
+#: functions.php:4681
 msgid "India"
 msgstr ""
 
-#: functions.php:4581
+#: functions.php:4685
 msgid "Icelandic króna"
 msgstr ""
 
-#: functions.php:4582
+#: functions.php:4686
 msgid "Iceland"
 msgstr ""
 
-#: functions.php:4586
+#: functions.php:4690
 msgid "Jamaican dollar"
 msgstr ""
 
-#: functions.php:4587
+#: functions.php:4691
 msgid "Jamaica"
 msgstr ""
 
-#: functions.php:4591
+#: functions.php:4695
 msgid "Japanese yen"
 msgstr ""
 
-#: functions.php:4592
+#: functions.php:4696
 msgid "Japan"
 msgstr ""
 
-#: functions.php:4596
+#: functions.php:4700
 msgid "Kenyan shilling"
 msgstr ""
 
-#: functions.php:4597
+#: functions.php:4701
 msgid "Kenya"
 msgstr ""
 
-#: functions.php:4601
+#: functions.php:4705
 msgid "Kyrgyzstani som"
 msgstr ""
 
-#: functions.php:4602
+#: functions.php:4706
 msgid "Kyrgyzstan"
 msgstr ""
 
-#: functions.php:4606
+#: functions.php:4710
 msgid "Cambodian riel"
 msgstr ""
 
-#: functions.php:4607
+#: functions.php:4711
 msgid "Cambodia"
 msgstr ""
 
-#: functions.php:4611
+#: functions.php:4715
 msgid "Comorian franc"
 msgstr ""
 
-#: functions.php:4612
+#: functions.php:4716
 msgid "Comorian"
 msgstr ""
 
-#: functions.php:4616
+#: functions.php:4720
 msgid "South Korean won"
 msgstr ""
 
-#: functions.php:4617
+#: functions.php:4721
 msgid "South Korea"
 msgstr ""
 
-#: functions.php:4621
+#: functions.php:4725
 msgid "Cayman Islands dollar"
 msgstr ""
 
-#: functions.php:4622
+#: functions.php:4726
 msgid "Cayman Islands"
 msgstr ""
 
-#: functions.php:4626
+#: functions.php:4730
 msgid "Kazakhstani tenge"
 msgstr ""
 
-#: functions.php:4627
+#: functions.php:4731
 msgid "Kazakhstan"
 msgstr ""
 
-#: functions.php:4631
+#: functions.php:4735
 msgid "Lao kip"
 msgstr ""
 
-#: functions.php:4632
+#: functions.php:4736
 msgid "Loa"
 msgstr ""
 
-#: functions.php:4636
+#: functions.php:4740
 msgid "Lebanese lira"
 msgstr ""
 
-#: functions.php:4637
+#: functions.php:4741
 msgid "Lebanese"
 msgstr ""
 
-#: functions.php:4641
+#: functions.php:4745
 msgid "Sri Lankan rupee"
 msgstr ""
 
-#: functions.php:4642
+#: functions.php:4746
 msgid "Sri Lanka"
 msgstr ""
 
-#: functions.php:4646
+#: functions.php:4750
 msgid "Liberian dollar"
 msgstr ""
 
-#: functions.php:4647
+#: functions.php:4751
 msgid "Liberia"
 msgstr ""
 
-#: functions.php:4651
+#: functions.php:4755
 msgid "Lesotho loti"
 msgstr ""
 
-#: functions.php:4652
+#: functions.php:4756
 msgid "Lesotho"
 msgstr ""
 
-#: functions.php:4656
+#: functions.php:4760
 msgid "Lithuanian litas"
 msgstr ""
 
-#: functions.php:4657
+#: functions.php:4761
 msgid "Lithuania"
 msgstr ""
 
-#: functions.php:4661
+#: functions.php:4765
 msgid "Latvian lats"
 msgstr ""
 
-#: functions.php:4662
+#: functions.php:4766
 msgid "Latvia"
 msgstr ""
 
-#: functions.php:4666
+#: functions.php:4770
 msgid "Moroccan dirham"
 msgstr ""
 
-#: functions.php:4667
+#: functions.php:4771
 msgid "Morocco"
 msgstr ""
 
-#: functions.php:4671
+#: functions.php:4775
 msgid "Moldovan leu"
 msgstr ""
 
-#: functions.php:4672
+#: functions.php:4776
 msgid "Moldova"
 msgstr ""
 
-#: functions.php:4676
+#: functions.php:4780
 msgid "Malagasy ariary"
 msgstr ""
 
-#: functions.php:4677
+#: functions.php:4781
 msgid "Malagasy"
 msgstr ""
 
-#: functions.php:4681
+#: functions.php:4785
 msgid "Macedonian denar"
 msgstr ""
 
-#: functions.php:4682
+#: functions.php:4786
 msgid "Macedonia"
 msgstr ""
 
-#: functions.php:4686
+#: functions.php:4790
 msgid "Mongolian tugrik"
 msgstr ""
 
-#: functions.php:4687
+#: functions.php:4791
 msgid "Mongolia"
 msgstr ""
 
-#: functions.php:4691
+#: functions.php:4795
 msgid "Macanese pataca"
 msgstr ""
 
-#: functions.php:4692
+#: functions.php:4796
 msgid "Macanese"
 msgstr ""
 
-#: functions.php:4696
+#: functions.php:4800
 msgid "Mauritanian ouguiya"
 msgstr ""
 
-#: functions.php:4701
+#: functions.php:4805
 msgid "Mauritian rupee"
 msgstr ""
 
-#: functions.php:4706
+#: functions.php:4810
 msgid "Maldivian rufiyaa"
 msgstr ""
 
-#: functions.php:4711
+#: functions.php:4815
 msgid "Malawian kwacha"
 msgstr ""
 
-#: functions.php:4716
+#: functions.php:4820
 msgid "Mexican peso"
 msgstr ""
 
-#: functions.php:4721
+#: functions.php:4825
 msgid "Malaysian ringgit"
 msgstr ""
 
-#: functions.php:4726
+#: functions.php:4830
 msgid "Mozambique Metical"
 msgstr ""
 
-#: functions.php:4731
+#: functions.php:4835
 msgid "Namibian dollar"
 msgstr ""
 
-#: functions.php:4736
+#: functions.php:4840
 msgid "Nigerian naira"
 msgstr ""
 
-#: functions.php:4741
+#: functions.php:4845
 msgid "Nicaraguan Córdoba"
 msgstr ""
 
-#: functions.php:4746
+#: functions.php:4850
 msgid "Norwegian krone"
 msgstr ""
 
-#: functions.php:4751
+#: functions.php:4855
 msgid "Nepalese rupee"
 msgstr ""
 
-#: functions.php:4756
+#: functions.php:4860
 msgid "New Zealand dollar"
 msgstr ""
 
-#: functions.php:4761
+#: functions.php:4865
 msgid "Panamanian balboa"
 msgstr ""
 
-#: functions.php:4766
+#: functions.php:4870
 msgid "Peruvian nuevo sol"
 msgstr ""
 
-#: functions.php:4771
+#: functions.php:4875
 msgid "Papua New Guinean kina"
 msgstr ""
 
-#: functions.php:4776
+#: functions.php:4880
 msgid "Philippine peso"
 msgstr ""
 
-#: functions.php:4781
+#: functions.php:4885
 msgid "Pakistani rupee"
 msgstr ""
 
-#: functions.php:4786
+#: functions.php:4890
 msgid "Polish zloty"
 msgstr ""
 
-#: functions.php:4791
+#: functions.php:4895
 msgid "Paraguayan guarani"
 msgstr ""
 
-#: functions.php:4796
+#: functions.php:4900
 msgid "Qatari riyal"
 msgstr ""
 
-#: functions.php:4801
+#: functions.php:4905
 msgid "Romanian leu"
 msgstr ""
 
-#: functions.php:4806
+#: functions.php:4910
 msgid "Serbian dinar"
 msgstr ""
 
-#: functions.php:4811
+#: functions.php:4915
 msgid "Russian ruble"
 msgstr ""
 
-#: functions.php:4816
+#: functions.php:4920
 msgid "Rwandan Franc"
 msgstr ""
 
-#: functions.php:4821
+#: functions.php:4925
 msgid "Saudi riyal"
 msgstr ""
 
-#: functions.php:4825
+#: functions.php:4929
 msgid "Solomon Islands dollar"
 msgstr ""
 
-#: functions.php:4830
+#: functions.php:4934
 msgid "Seychellois rupee"
 msgstr ""
 
-#: functions.php:4835
+#: functions.php:4939
 msgid "Swedish krona"
 msgstr ""
 
-#: functions.php:4840
+#: functions.php:4944
 msgid "Singapore dollar"
 msgstr ""
 
-#: functions.php:4845
+#: functions.php:4949
 msgid "Saint Helena pound"
 msgstr ""
 
-#: functions.php:4850
+#: functions.php:4954
 msgid "Sierra Leonean leone"
 msgstr ""
 
-#: functions.php:4855
+#: functions.php:4959
 msgid "Somali shilling"
 msgstr ""
 
-#: functions.php:4860
+#: functions.php:4964
 msgid "Surinamese dollar"
 msgstr ""
 
-#: functions.php:4865
+#: functions.php:4969
 msgid "São Tomé and Príncipe Dobra"
 msgstr ""
 
-#: functions.php:4870
+#: functions.php:4974
 msgid "El Salvador Colon"
 msgstr ""
 
-#: functions.php:4875
+#: functions.php:4979
 msgid "Swazi lilangeni"
 msgstr ""
 
-#: functions.php:4880
+#: functions.php:4984
 msgid "Thai baht"
 msgstr ""
 
-#: functions.php:4885
+#: functions.php:4989
 msgid "Tajikistani somoni"
 msgstr ""
 
-#: functions.php:4890
+#: functions.php:4994
 msgid "Tonga Pa'anga"
 msgstr ""
 
-#: functions.php:4895
+#: functions.php:4999
 msgid "Turkish new lira"
 msgstr ""
 
-#: functions.php:4900
+#: functions.php:5004
 msgid "Trinidad and Tobago dollar"
 msgstr ""
 
-#: functions.php:4905
+#: functions.php:5009
 msgid "New Taiwan dollar"
 msgstr ""
 
-#: functions.php:4910
+#: functions.php:5014
 msgid "Tanzanian shilling"
 msgstr ""
 
-#: functions.php:4915
+#: functions.php:5019
 msgid "Ukrainian hryvnia"
 msgstr ""
 
-#: functions.php:4920
+#: functions.php:5024
 msgid "Ugandan shilling"
 msgstr ""
 
-#: functions.php:4925
+#: functions.php:5029
 msgid "United States dollar"
 msgstr ""
 
-#: functions.php:4926
+#: functions.php:5030
 msgid "United States"
 msgstr ""
 
-#: functions.php:4930
+#: functions.php:5034
 msgid "Uruguayan peso"
 msgstr ""
 
-#: functions.php:4935
+#: functions.php:5039
 msgid "Uzbekistani som"
 msgstr ""
 
-#: functions.php:4940
+#: functions.php:5044
 msgid "Vietnamese dong"
 msgstr ""
 
-#: functions.php:4945
+#: functions.php:5049
 msgid "Vanuatu vatu"
 msgstr ""
 
-#: functions.php:4950
+#: functions.php:5054
 msgid "Samoan tala"
 msgstr ""
 
-#: functions.php:4955
+#: functions.php:5059
 msgid "Central African CFA franc"
 msgstr ""
 
-#: functions.php:4960
+#: functions.php:5064
 msgid "East Caribbean dollar"
 msgstr ""
 
-#: functions.php:4965
+#: functions.php:5069
 msgid "West African CFA franc"
 msgstr ""
 
-#: functions.php:4970
+#: functions.php:5074
 msgid "CFP franc"
 msgstr ""
 
-#: functions.php:4975
+#: functions.php:5079
 msgid "Yemeni rial"
 msgstr ""
 
-#: functions.php:4980
+#: functions.php:5084
 msgid "South African rand"
 msgstr ""
 
-#: functions.php:4985
+#: functions.php:5089
 msgid "Zambian kwacha"
 msgstr ""
 
 #. translators: %s: the subscription level id stored on the subscriber
-#: functions.php:5295
+#: functions.php:5399
 #, php-format
 msgid "Level %s no longer exists"
 msgstr ""
 
-#: functions.php:5441
+#: functions.php:5545
 #: include/admin/dashboard/dashboard.php:800
 #: include/admin/settings/settings.php:1014
 msgid "Upgrade to Pro"
 msgstr ""
 
 #. translators: %s: comma-separated list of Stripe subscription IDs
-#: functions.php:5564
+#: functions.php:5668
 #, php-format
 msgid "Stripe subscription %s was cancelled."
 msgid_plural "Stripe subscriptions %s were cancelled."
 msgstr[0] ""
 msgstr[1] ""
 
-#: functions.php:5574
+#: functions.php:5678
 msgid "They had no active Stripe subscription to cancel."
 msgstr ""
 
 #. Translators: %s - site name
-#: functions.php:5580
+#: functions.php:5684
 #, php-format
 msgid "User Account Deleted on %s"
 msgstr ""
 
-#: functions.php:5607
+#: functions.php:5711
 #: include/gateways/class-leaky-paywall-payment-gateway-stripe-checkout.php:46
 msgid "Continue to Payment"
 msgstr ""
 
-#: functions.php:6163
+#: functions.php:6267
 msgid "Congrats!"
 msgstr ""
 
-#: functions.php:6163
+#: functions.php:6267
 msgid "You have more than 100 subscribers with Leaky Paywall. Please help us by leaving a review on WordPress.org. We read every review and use your feedback to make Leaky Paywall better for everyone!"
 msgstr ""
 
-#: functions.php:6165
+#: functions.php:6269
 msgid "Leave a Review"
 msgstr ""
 
-#: functions.php:6166
+#: functions.php:6270
 msgid "Hide"
 msgstr ""
 
-#: functions.php:6452
+#: functions.php:6556
 #: include/admin/lp-transaction.php:181
 #: include/admin/lp-transaction.php:575
 msgid "Refund"
 msgstr ""
 
-#: functions.php:6453
+#: functions.php:6557
 msgid "Subscription Renewal"
 msgstr ""
 
-#: functions.php:6454
+#: functions.php:6558
 #: include/admin/lp-transaction.php:577
 msgid "Level Change"
 msgstr ""
 
-#: functions.php:6455
+#: functions.php:6559
 msgid "Initial Subscription Payment"
 msgstr ""
 
-#: functions.php:6456
+#: functions.php:6560
 msgid "One Time"
 msgstr ""
 
 #. Translators: %s - the year the reader created their account.
-#: functions.php:6728
+#: functions.php:6832
 #, php-format
 msgid "You have been reading since %s."
 msgstr ""
 
-#: functions.php:6752
+#: functions.php:6856
 #: include/admin/settings/settings.php:1711
 msgid "Get full access"
 msgstr ""
 
-#: functions.php:6753
+#: functions.php:6857
 #: include/admin/settings/settings.php:1712
 msgid "Read everything we publish and support our work."
 msgstr ""
 
-#: functions.php:6754
+#: functions.php:6858
 #: include/admin/settings/settings.php:1713
 msgid "See subscription options"
 msgstr ""
 
-#: functions.php:6935
+#: functions.php:7039
 msgid "the password you chose when you signed up"
 msgstr ""
 
@@ -2642,7 +2642,7 @@ msgid "Month"
 msgstr ""
 
 #: include/admin/onboarding/templates/restrictions.php:39
-#: include/registration-functions.php:1398
+#: include/registration-functions.php:1399
 msgid "Year"
 msgstr ""
 
@@ -3114,7 +3114,7 @@ msgid "Lead In Elements"
 msgstr ""
 
 #: include/admin/settings/settings.php:811
-msgid "Number of HTML elements (paragraphs, images, etc.) to show before displaying the subscribe nag. Set to 0 to show only the nag."
+msgid "Number of paragraphs, headings, images or other content blocks to show before the subscribe nag, counted wherever they sit in the layout. Set to 0 to show only the nag."
 msgstr ""
 
 #: include/admin/settings/settings.php:817
@@ -3331,8 +3331,8 @@ msgid "When set to exclusive, tax is added to the subtotal. If set to inclusive,
 msgstr ""
 
 #: include/admin/settings/settings.php:1389
-#: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:1000
-#: include/registration-functions.php:1102
+#: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:1017
+#: include/registration-functions.php:1103
 #: shortcodes.php:376
 #: templates/shortcode-account.php:379
 msgid "Billing Address"
@@ -3678,7 +3678,7 @@ msgstr ""
 
 #: include/admin/subscribers/subscriber.php:421
 #: include/admin/subscribers/subscriber.php:830
-#: include/registration-functions.php:1091
+#: include/registration-functions.php:1092
 #: shortcodes.php:878
 #: templates/shortcode-account.php:319
 msgid "First Name"
@@ -3686,7 +3686,7 @@ msgstr ""
 
 #: include/admin/subscribers/subscriber.php:425
 #: include/admin/subscribers/subscriber.php:834
-#: include/registration-functions.php:1095
+#: include/registration-functions.php:1096
 #: shortcodes.php:883
 #: templates/shortcode-account.php:325
 msgid "Last Name"
@@ -4141,24 +4141,24 @@ msgstr ""
 msgid "The record grants access: the status allows it and the expiration date has not passed. If the reader is still blocked, check that they are logged in as this account, the content's restriction rules for their level, and any page caching."
 msgstr ""
 
-#: include/class-lp-event-tracking.php:184
+#: include/class-lp-event-tracking.php:185
 msgid "Permission denied."
 msgstr ""
 
-#: include/class-lp-event-tracking.php:210
+#: include/class-lp-event-tracking.php:211
 msgid "Connection failed: "
 msgstr ""
 
-#: include/class-lp-event-tracking.php:219
+#: include/class-lp-event-tracking.php:220
 msgid "Connection successful! Test event sent."
 msgstr ""
 
-#: include/class-lp-event-tracking.php:226
+#: include/class-lp-event-tracking.php:227
 msgid "Authentication failed. Check your API key."
 msgstr ""
 
 #. translators: %d: HTTP response code
-#: include/class-lp-event-tracking.php:233
+#: include/class-lp-event-tracking.php:234
 #, php-format
 msgid "Unexpected response (HTTP %d)."
 msgstr ""
@@ -4521,13 +4521,13 @@ msgstr ""
 msgid "Your payment was received and your account is ready. Please <a href=\"%s\">log in</a>."
 msgstr ""
 
-#: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:980
+#: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:997
 #: shortcodes.php:289
 #: templates/shortcode-account.php:189
 msgid "Credit Card"
 msgstr ""
 
-#: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:993
+#: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:1010
 msgid "This page is unsecured. Do not enter a real credit card number. Use this field only for testing purposes."
 msgstr ""
 
@@ -4562,27 +4562,27 @@ msgid "Subscribe with Paypal"
 msgstr ""
 
 #: include/gateways/stripe/functions.php:279
-#: include/registration-functions.php:1478
+#: include/registration-functions.php:1479
 msgid "There was an error. Please try again."
 msgstr ""
 
-#: include/gateways/stripe/functions.php:2529
+#: include/gateways/stripe/functions.php:2617
 msgid "Insufficient permissions."
 msgstr ""
 
-#: include/gateways/stripe/functions.php:2536
+#: include/gateways/stripe/functions.php:2624
 msgid "Invalid or expired connect session."
 msgstr ""
 
-#: include/gateways/stripe/functions.php:2543
+#: include/gateways/stripe/functions.php:2631
 msgid "Invalid account id."
 msgstr ""
 
-#: include/gateways/stripe/functions.php:2581
+#: include/gateways/stripe/functions.php:2669
 msgid "Failed to retrieve credentials."
 msgstr ""
 
-#: include/gateways/stripe/functions.php:2587
+#: include/gateways/stripe/functions.php:2675
 msgid "Invalid credentials response."
 msgstr ""
 
@@ -4748,27 +4748,27 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: include/list-builder/class-lp-list-builder.php:884
+#: include/list-builder/class-lp-list-builder.php:895
 msgid "By creating an account, you agree to the Terms of Sale, Terms of Service, and Privacy Policy."
 msgstr ""
 
-#: include/list-builder/class-lp-list-builder.php:895
+#: include/list-builder/class-lp-list-builder.php:906
 msgid "Create account"
 msgstr ""
 
-#: include/list-builder/class-lp-list-builder.php:913
+#: include/list-builder/class-lp-list-builder.php:924
 msgid "Verification code"
 msgstr ""
 
-#: include/list-builder/class-lp-list-builder.php:926
+#: include/list-builder/class-lp-list-builder.php:937
 msgid "Verify code"
 msgstr ""
 
-#: include/list-builder/class-lp-list-builder.php:943
+#: include/list-builder/class-lp-list-builder.php:954
 msgid "New password"
 msgstr ""
 
-#: include/list-builder/class-lp-list-builder.php:954
+#: include/list-builder/class-lp-list-builder.php:965
 msgid "Set new password"
 msgstr ""
 
@@ -4916,17 +4916,17 @@ msgid "This page has expired. Please refresh the page and try again."
 msgstr ""
 
 #: include/registration-functions.php:328
-#: include/registration-functions.php:955
+#: include/registration-functions.php:956
 msgid "Please enter your first name"
 msgstr ""
 
 #: include/registration-functions.php:334
-#: include/registration-functions.php:959
+#: include/registration-functions.php:960
 msgid "Please enter your last name"
 msgstr ""
 
 #: include/registration-functions.php:340
-#: include/registration-functions.php:963
+#: include/registration-functions.php:964
 msgid "Invalid email"
 msgstr ""
 
@@ -4937,7 +4937,7 @@ msgid "An account with this email already exists. <a href=\"%1$s\">Log in</a> to
 msgstr ""
 
 #: include/registration-functions.php:364
-#: include/registration-functions.php:968
+#: include/registration-functions.php:969
 msgid "Invalid username"
 msgstr ""
 
@@ -4946,17 +4946,17 @@ msgid "Username already exists. Please log in or try a different one."
 msgstr ""
 
 #: include/registration-functions.php:377
-#: include/registration-functions.php:973
+#: include/registration-functions.php:974
 msgid "Please enter a password"
 msgstr ""
 
 #: include/registration-functions.php:383
-#: include/registration-functions.php:977
+#: include/registration-functions.php:978
 msgid "Passwords do not match"
 msgstr ""
 
 #: include/registration-functions.php:389
-#: include/registration-functions.php:947
+#: include/registration-functions.php:948
 msgid "You must agree to the terms and conditions."
 msgstr ""
 
@@ -4982,129 +4982,129 @@ msgstr ""
 msgid "Could not create subscription"
 msgstr ""
 
-#: include/registration-functions.php:804
+#: include/registration-functions.php:805
 msgid "Could not create payment intent."
 msgstr ""
 
-#: include/registration-functions.php:913
+#: include/registration-functions.php:914
 msgid "Your submission could not be processed."
 msgstr ""
 
 #. Translators: %s - login url
-#: include/registration-functions.php:984
+#: include/registration-functions.php:985
 #, php-format
 msgid "Email already registered. Please <a href=\"%s\">login</a>."
 msgstr ""
 
-#: include/registration-functions.php:988
+#: include/registration-functions.php:989
 msgid "Username already taken"
 msgstr ""
 
-#: include/registration-functions.php:992
+#: include/registration-functions.php:993
 msgid "Please enter a username"
 msgstr ""
 
-#: include/registration-functions.php:1027
+#: include/registration-functions.php:1028
 #: shortcodes.php:387
 #: templates/shortcode-account.php:390
 msgid "Name on Card"
 msgstr ""
 
-#: include/registration-functions.php:1032
-#: include/registration-functions.php:1383
+#: include/registration-functions.php:1033
+#: include/registration-functions.php:1384
 msgid "Card Number"
 msgstr ""
 
-#: include/registration-functions.php:1037
-#: include/registration-functions.php:1409
+#: include/registration-functions.php:1038
+#: include/registration-functions.php:1410
 msgid "CVC"
 msgstr ""
 
-#: include/registration-functions.php:1042
+#: include/registration-functions.php:1043
 msgid "Card Zip or Postal Code"
 msgstr ""
 
-#: include/registration-functions.php:1047
+#: include/registration-functions.php:1048
 msgid "Expiration (MM/YYYY)"
 msgstr ""
 
-#: include/registration-functions.php:1088
+#: include/registration-functions.php:1089
 msgid "Billing Name"
 msgstr ""
 
-#: include/registration-functions.php:1092
+#: include/registration-functions.php:1093
 msgid "Jane"
 msgstr ""
 
-#: include/registration-functions.php:1096
+#: include/registration-functions.php:1097
 msgid "Doe"
 msgstr ""
 
-#: include/registration-functions.php:1105
+#: include/registration-functions.php:1106
 msgid "Address"
 msgstr ""
 
-#: include/registration-functions.php:1111
+#: include/registration-functions.php:1112
 #: shortcodes.php:396
 #: templates/shortcode-account.php:402
 msgid "City"
 msgstr ""
 
-#: include/registration-functions.php:1115
+#: include/registration-functions.php:1116
 msgid "State"
 msgstr ""
 
-#: include/registration-functions.php:1119
+#: include/registration-functions.php:1120
 msgid "ZIP"
 msgstr ""
 
-#: include/registration-functions.php:1125
+#: include/registration-functions.php:1126
 msgid "Country"
 msgstr ""
 
-#: include/registration-functions.php:1389
+#: include/registration-functions.php:1390
 msgid "Expiry Month"
 msgstr ""
 
-#: include/registration-functions.php:1494
+#: include/registration-functions.php:1495
 msgid "This email is invalid. Please enter a different email."
 msgstr ""
 
-#: include/registration-functions.php:1506
+#: include/registration-functions.php:1507
 msgid "This email already exists. Please login or enter a different email."
 msgstr ""
 
-#: include/registration-functions.php:1523
+#: include/registration-functions.php:1524
 msgid "Username already taken."
 msgstr ""
 
-#: include/registration-functions.php:1813
+#: include/registration-functions.php:1814
 msgid "No user was returned."
 msgstr ""
 
 #. translators: %s: site name
-#: include/registration-functions.php:1847
+#: include/registration-functions.php:1848
 #, php-format
 msgid "A subscriber paid but their account could not be created on %s"
 msgstr ""
 
-#: include/registration-functions.php:1849
+#: include/registration-functions.php:1850
 msgid "A reader completed a payment, but WordPress refused to create their account, so they cannot log in."
 msgstr ""
 
-#: include/registration-functions.php:1851
+#: include/registration-functions.php:1852
 msgid "Email:"
 msgstr ""
 
-#: include/registration-functions.php:1854
+#: include/registration-functions.php:1855
 msgid "Customer ID:"
 msgstr ""
 
-#: include/registration-functions.php:1857
+#: include/registration-functions.php:1858
 msgid "Reason:"
 msgstr ""
 
-#: include/registration-functions.php:1859
+#: include/registration-functions.php:1860
 msgid "Add them under Leaky Paywall > Subscribers > Add Subscriber, using the customer ID above so their renewals stay linked. If this keeps happening, another plugin or your host is blocking new accounts."
 msgstr ""
 

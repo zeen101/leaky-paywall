@@ -3,7 +3,7 @@ Contributors: zeen101, layotte, pericson, endocreative
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.3.10
+Stable tag: 5.3.11
 Tags: paywall, metered paywall, subscription plugin, membership, content restriction
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -188,6 +188,14 @@ It's our name for the wall that asks for an email address before the next articl
 
 == Changelog ==
 
+= 5.3.11 =
+* Improvement: Lead In Elements now counts the paragraphs and images inside page builder layouts such as Elementor and block Groups. Previously, a post built with a page builder could show the whole article as the teaser.
+* Improvement: When a paywall message brings its own teaser (for example from the Lead In extension), it now replaces the default teaser instead of showing both.
+* Improvement: Leaky Paywall Insights now records why a Stripe payment failed and which retry it was, plus a Subscription Ended event with Stripe's reason.
+* Fix: Pausing payment collection on a Stripe subscription no longer overwrites a subscriber's manually set expiration date.
+* Security: One-time Stripe payments are refused if the amount was changed after checkout started.
+* Developer: New lp_list_builder_signup_form_before_terms action to add fields to the List Builder signup form above the terms text. Custom Registration Fields 1.5.0 uses it.
+
 = 5.3.10 =
 * Improvement: Stripe.js now loads without holding up the page, so pages appear faster, especially on phones. Sites with custom code that calls Stripe() as soon as the page loads can switch back with the leaky_paywall_stripe_script_strategy filter.
 * Improvement: Deleted subscription levels no longer appear in the post Visibility box. A post that already uses a deleted level keeps it, marked "(deleted)", so saving the post doesn't change its access.
@@ -214,16 +222,6 @@ It's our name for the wall that asks for an email address before the next articl
 
 = 5.3.7 =
 * Fix: payment events from Stripe and PayPal not reaching Insights since 5.3.0.
-
-= 5.3.6 =
-* Fix: A Stripe renewal paid from a reader's account credit (for example, after switching from an annual to a monthly plan) now keeps their access, as long as they have no unpaid invoice. Previously these renewals were treated as unpaid and the reader lost access.
-* Fix: Level prices entered with a currency symbol (such as "$27") are now saved as plain numbers. Checkout previously showed "An unexpected error occurred" for these levels. A price that still isn't a number now stops checkout with a clear message and is recorded in the debug log.
-* Fix: Prices with a partial decimal now display with the configured number of decimal places ($49.50 instead of $49.5).
-* Fix: A Stripe trial that is set to cancel now shows as pending cancel when the subscriber is synced, instead of as an active trial.
-* Fix: When both card and PayPal are offered, card is now selected by default.
-* Improvement: The payment method selector on the registration form has a new tile design, and is hidden when only one payment method is offered. Developers can style it with the --lp-payment-method-* CSS variables and control it with the leaky_paywall_show_payment_method_selector filter.
-* Improvement: The Stripe payment form can be styled with the new leaky_paywall_stripe_elements_appearance and leaky_paywall_stripe_elements_fonts filters.
-* Improvement: List Builder's subheading and terms text now allow line breaks, bold, italics and links.
 
 For older changelog entries, please see the [changelog.txt file](https://plugins.svn.wordpress.org/leaky-paywall/trunk/changelog.txt) delivered with the plugin.
 

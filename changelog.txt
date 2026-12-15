@@ -1,5 +1,15 @@
 == Leaky Paywall Changelog ==
 
+= 5.3.6 =
+* Fix: A Stripe renewal paid from a reader's account credit (for example, after switching from an annual to a monthly plan) now keeps their access, as long as they have no unpaid invoice. Previously these renewals were treated as unpaid and the reader lost access.
+* Fix: Level prices entered with a currency symbol (such as "$27") are now saved as plain numbers. Checkout previously showed "An unexpected error occurred" for these levels. A price that still isn't a number now stops checkout with a clear message and is recorded in the debug log.
+* Fix: Prices with a partial decimal now display with the configured number of decimal places ($49.50 instead of $49.5).
+* Fix: A Stripe trial that is set to cancel now shows as pending cancel when the subscriber is synced, instead of as an active trial.
+* Fix: When both card and PayPal are offered, card is now selected by default.
+* Improvement: The payment method selector on the registration form has a new tile design, and is hidden when only one payment method is offered. Developers can style it with the --lp-payment-method-* CSS variables and control it with the leaky_paywall_show_payment_method_selector filter.
+* Improvement: The Stripe payment form can be styled with the new leaky_paywall_stripe_elements_appearance and leaky_paywall_stripe_elements_fonts filters.
+* Improvement: List Builder's subheading and terms text now allow line breaks, bold, italics and links.
+
 = 5.3.5 =
 * New: Leaky Paywall can now answer questions from AI assistants connected to your site through the WordPress Abilities API (WordPress 6.9 or later), such as "why can't this reader see paid content?" and "what subscription levels do we sell?". Read-only and admin-only. Turn it on under Settings > General > AI Assistants (off by default).
 * Fix: When a reader's browser blocks the Stripe payment form (cookie settings, a browser extension or a work network), the registration form now explains the problem instead of leaving a Next button that does nothing, and the attempt is recorded in the debug log with the likely cause.
