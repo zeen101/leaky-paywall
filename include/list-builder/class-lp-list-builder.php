@@ -862,6 +862,17 @@ class LP_List_Builder
             </div>
 
             <?php
+            /**
+             * Fires after the password field, before the terms text, for
+             * fields readers fill in. Widgets that belong next to the
+             * button, such as captchas, use lp_list_builder_signup_form_fields.
+             *
+             * @since 5.3.11
+             *
+             * @param string $email The reader's email address.
+             */
+            do_action( 'lp_list_builder_signup_form_before_terms', $email );
+
             $lp_settings     = get_leaky_paywall_settings();
             $tc_enabled      = ! empty( $lp_settings['enable_terms_and_conditions'] ) && 'on' === $lp_settings['enable_terms_and_conditions'];
             $signup_tc_text  = '';
