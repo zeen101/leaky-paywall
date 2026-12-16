@@ -265,6 +265,17 @@ function do_leaky_paywall_profile()
 		}
 	}
 
+	/**
+	 * Filter the Expiration column of the subscriber's account page.
+	 *
+	 * @since 5.3.12
+	 *
+	 * @param string  $expires Expiration text, such as "Recurs on March 16, 2027".
+	 * @param string  $status  Subscriber payment status.
+	 * @param WP_User $user    Subscriber.
+	 */
+	$expires = apply_filters('leaky_paywall_profile_expiration_text', $expires, $status, $user);
+
 	$expiration = get_user_meta($user->ID, '_issuem_leaky_paywall_' . $mode . '_expires' . $site, true);
 	$cancel     = '';
 
@@ -307,7 +318,22 @@ function do_leaky_paywall_profile()
 		if ('pending_cancel' === $status) {
 			$status_name = esc_html__('Cancels Soon', 'leaky-paywall');
 		}
+
+		if ('paused' === $status) {
+			$status_name = esc_html__('Paused', 'leaky-paywall');
+		}
 	}
+
+	/**
+	 * Filter the Status column of the subscriber's account page.
+	 *
+	 * @since 5.3.12
+	 *
+	 * @param string  $status_name Status shown, such as "Active" or "Cancels Soon".
+	 * @param string  $status      Subscriber payment status.
+	 * @param WP_User $user        Subscriber.
+	 */
+	$status_name = apply_filters('leaky_paywall_profile_status_name', $status_name, $status, $user);
 
 	/* Translators: %1$s - user login, %2$s - logout url */
 	echo '<p class="leaky-paywall-logout-link">' . sprintf(wp_kses_post(__('Welcome %1$s, you are currently logged in. <a href="%2$s">Click here to log out.</a>', 'leaky-paywall')) . '</p>', esc_html($user->user_login), esc_url(wp_logout_url(get_page_link($settings['page_for_login']))));

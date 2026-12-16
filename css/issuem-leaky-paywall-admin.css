@@ -480,6 +480,11 @@ input[type="submit"].lp-inline-button {
   color: #856404;
 }
 
+.lp-status-badge--paused {
+  background: #e7eef8;
+  color: #1d4f8c;
+}
+
 .lp-status-badge--trial,
 .lp-status-badge--trialing {
   background: #d1ecf1;

@@ -231,9 +231,26 @@ function lp_get_status_label( $status ) {
 		'expired'        => __( 'Expired', 'leaky-paywall' ),
 		'deactivated'    => __( 'Deactivated', 'leaky-paywall' ),
 		'suspended'      => __( 'Suspended', 'leaky-paywall' ),
+		'paused'         => __( 'Paused', 'leaky-paywall' ),
 	);
 
 	return isset( $labels[ $status ] ) ? $labels[ $status ] : ucfirst( str_replace( '_', ' ', $status ) );
+}
+
+/**
+ * The status to show for a subscriber in the admin, which can differ from the
+ * stored payment status. Recurring Payments shows a paused subscriber as
+ * paused during the paid period before their access ends, while the stored
+ * status is still active.
+ *
+ * @since 5.3.12
+ *
+ * @param string $status  Stored payment status.
+ * @param int    $user_id WordPress user ID.
+ * @return string
+ */
+function lp_get_display_status( $status, $user_id ) {
+	return (string) apply_filters( 'leaky_paywall_subscriber_display_status', $status, (int) $user_id );
 }
 
 /**

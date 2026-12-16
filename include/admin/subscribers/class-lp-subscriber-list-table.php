@@ -415,7 +415,7 @@ class LP_Subscriber_List_Table extends WP_List_Table {
 				return esc_html( $level_name ) . '<br><span style="color: #999;">ID: ' . esc_html( $level_id ) . '</span>';
 
 			case 'status':
-				$status = get_user_meta( $user->ID, '_issuem_leaky_paywall_' . $mode . '_payment_status' . $site, true );
+				$status = lp_get_display_status( get_user_meta( $user->ID, '_issuem_leaky_paywall_' . $mode . '_payment_status' . $site, true ), $user->ID );
 				return '<span class="lp-status-badge lp-status-badge--' . esc_attr( $status ) . '">' . esc_html( lp_get_status_label( $status ) ) . '</span>';
 
 			case 'created':
@@ -581,6 +581,7 @@ class LP_Subscriber_List_Table extends WP_List_Table {
 					'canceled'       => __( 'Canceled', 'leaky-paywall' ),
 					'expired'        => __( 'Expired', 'leaky-paywall' ),
 					'deactivated'    => __( 'Deactivated', 'leaky-paywall' ),
+					'paused'         => __( 'Paused', 'leaky-paywall' ),
 				)
 			);
 			?>

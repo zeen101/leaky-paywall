@@ -876,6 +876,9 @@ class Leaky_Paywall_Admin_Subscriber
 								<option value="canceled" <?php selected($payment_status, 'canceled'); ?>><?php esc_html_e('Canceled', 'leaky-paywall'); ?></option>
 								<option value="expired" <?php selected($payment_status, 'expired'); ?>><?php esc_html_e('Expired', 'leaky-paywall'); ?></option>
 								<option value="deactivated" <?php selected($payment_status, 'deactivated'); ?>><?php esc_html_e('Deactivated', 'leaky-paywall'); ?></option>
+								<?php if ('paused' === $payment_status) : ?>
+									<option value="paused" selected="selected"><?php esc_html_e('Paused', 'leaky-paywall'); ?></option>
+								<?php endif; ?>
 							</select>
 						</div>
 						<div class="lp-sub-field">
