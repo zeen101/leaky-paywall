@@ -50,6 +50,14 @@ class Leaky_Paywall {
 	private $ability_depth = 0;
 
 	/**
+	 * Whether the JavaScript method's fallback prompt has been added to the
+	 * post content, so it is added once per page.
+	 *
+	 * @var bool
+	 */
+	private $js_fallback_added = false;
+
+	/**
 	 * Class constructor, puts things in motion
 	 *
 	 * @since 1.0.0
@@ -553,6 +561,71 @@ class Leaky_Paywall {
 
 
 	/**
+	 * Put a fallback prompt at the top of the post for the JavaScript
+	 * restriction method. It stays hidden while leaky-paywall-check.js works
+	 * normally (the script removes it), and shows if the script never runs,
+	 * so the reader sees why the article is missing and, when logged out, how
+	 * to subscribe or log in, instead of a blank page.
+	 *
+	 * @since 5.3.12
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	public function add_js_fallback_prompt( $content ) {
+
+		if ( $this->js_fallback_added || is_feed() || ! is_single() || ! in_the_loop() || ! is_main_query() ) {
+			return $content;
+		}
+
+		$post_id = (int) get_the_ID();
+
+		if ( $post_id !== (int) get_queried_object_id() ) {
+			return $content;
+		}
+
+		$this->js_fallback_added = true;
+
+		/**
+		 * The notice in the JavaScript method's fallback prompt.
+		 *
+		 * @since 5.3.12
+		 *
+		 * @param string $notice  Notice text.
+		 * @param int    $post_id Post being viewed.
+		 */
+		$notice = apply_filters(
+			'leaky_paywall_js_fallback_notice',
+			__( 'This article did not finish loading. Please reload the page. If you use a browser extension that blocks scripts, turn it off for this site and try again.', 'leaky-paywall' ),
+			$post_id
+		);
+
+		$prompt = '<div class="leaky-paywall-js-fallback"><p class="leaky-paywall-js-fallback-notice">' . esc_html( $notice ) . '</p>';
+
+		// Logged-out readers also get the subscribe message, so a blocked
+		// script doesn't cost the signup. Logged-in readers may be paying
+		// subscribers, so they only get the notice.
+		if ( ! is_user_logged_in() ) {
+			$restrictions = new Leaky_Paywall_Restrictions( $post_id );
+			$prompt      .= $restrictions->the_content_paywall_message();
+		}
+
+		$prompt .= '</div>';
+
+		/**
+		 * The JavaScript method's fallback prompt HTML.
+		 *
+		 * @since 5.3.12
+		 *
+		 * @param string $prompt  Prompt HTML. Return '' to leave it out.
+		 * @param int    $post_id Post being viewed.
+		 */
+		$prompt = apply_filters( 'leaky_paywall_js_fallback_prompt', $prompt, $post_id );
+
+		return $prompt . $content;
+	}
+
+	/**
 	 * Enqueues frontend scripts and styles
 	 *
 	 * @since 1.0.0
@@ -597,6 +670,15 @@ class Leaky_Paywall {
 					'post_container'   => $post_container,
 					'page_container'   => $page_container,
 					'lead_in_elements' => $lead_in_elements,
+					/**
+					 * How long, in milliseconds, the restriction check waits for
+					 * the site to answer before showing the content.
+					 *
+					 * @since 5.3.12
+					 *
+					 * @param int $timeout Milliseconds. Default 8000.
+					 */
+					'timeout'          => max( 1000, (int) apply_filters( 'leaky_paywall_check_timeout', 8000 ) ),
 				)
 			);
 
@@ -607,6 +689,26 @@ class Leaky_Paywall {
 
 			foreach ( $selectors as $selector ) {
 				$hide_css .= '.single ' . $selector . ' { visibility: hidden; }';
+			}
+
+			// If the check script never runs (blocked by a browser extension,
+			// say), the content stays hidden. A prompt at the top of the post
+			// shows after a delay instead; the script removes it as it starts.
+			if ( is_single() && '' !== $hide_css ) {
+				/**
+				 * Seconds before the fallback prompt shows when the restriction
+				 * check script has not run.
+				 *
+				 * @since 5.3.12
+				 *
+				 * @param int $delay Seconds. Default 6.
+				 */
+				$fallback_delay = max( 1, (int) apply_filters( 'leaky_paywall_js_fallback_delay', 6 ) );
+
+				$hide_css .= '.leaky-paywall-js-fallback { visibility: hidden; max-height: 0; overflow: hidden; animation: leaky-paywall-js-fallback 0s linear ' . $fallback_delay . 's forwards; }';
+				$hide_css .= '@keyframes leaky-paywall-js-fallback { to { visibility: visible; max-height: none; overflow: visible; } }';
+
+				add_filter( 'the_content', array( $this, 'add_js_fallback_prompt' ), 20 );
 			}
 
 			wp_register_style( 'leaky-paywall-restrictions', false );

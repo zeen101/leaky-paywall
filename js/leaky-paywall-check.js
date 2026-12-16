@@ -369,12 +369,36 @@
 			headers['X-WP-Nonce'] = config.nonce;
 		}
 
-		fetch(restUrl, {
+		// If the site doesn't answer in time, show the content, as on any
+		// other failed check, rather than leave it hidden. A late answer is
+		// ignored.
+		var settled = false;
+		var timeout = parseInt(config.timeout, 10) || 8000;
+		var controller = typeof AbortController === 'function' ? new AbortController() : null;
+		var timer = setTimeout(function () {
+			if (settled) {
+				return;
+			}
+			settled = true;
+			if (controller) {
+				controller.abort();
+			}
+			console.error('Leaky Paywall check timed out after ' + timeout + 'ms');
+			showContent(postId);
+		}, timeout);
+
+		var fetchOptions = {
 			method: 'POST',
 			headers: headers,
 			body: JSON.stringify(requestBody),
 			credentials: 'same-origin'
-		})
+		};
+
+		if (controller) {
+			fetchOptions.signal = controller.signal;
+		}
+
+		fetch(restUrl, fetchOptions)
 			.then(function (response) {
 				if (!response.ok) {
 					throw new Error('Network response was not ok');
@@ -382,6 +406,12 @@
 				return response.json();
 			})
 			.then(function (data) {
+				if (settled) {
+					return;
+				}
+				settled = true;
+				clearTimeout(timer);
+
 				if (data.show_paywall && data.nag_content) {
 					// Record the post where the paywall was shown so a later signup is
 					// attributed to it even if the visitor didn't click a link in the nag.
@@ -427,6 +457,12 @@
 				}
 			})
 			.catch(function (error) {
+				if (settled) {
+					return;
+				}
+				settled = true;
+				clearTimeout(timer);
+
 				// On error, show content to avoid blocking users
 				console.error('Leaky Paywall check failed:', error);
 				showContent(postId);
@@ -437,6 +473,13 @@
 	 * Initialize
 	 */
 	function init() {
+		// The script is running, so the fallback prompt (shown only when it
+		// never runs) isn't needed.
+		var fallbacks = document.querySelectorAll('.leaky-paywall-js-fallback');
+		for (var i = 0; i < fallbacks.length; i++) {
+			fallbacks[i].parentNode.removeChild(fallbacks[i]);
+		}
+
 		var postId = getPostIdFromBody();
 
 		if (!postId) {
