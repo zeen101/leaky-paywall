@@ -463,6 +463,7 @@ function leaky_paywall_process_user_registration_validation() {
 		try {
 			$cu = $stripe->customers->create( $customer_array, leaky_paywall_get_stripe_connect_params() );
 		} catch ( \Throwable $th ) {
+			leaky_paywall_log_error( $th->getMessage(), 'lp error - Could not create Stripe customer (Stripe Checkout)' );
 			$errors['stripe_customer'] = array(
 				'message' => __( 'Could not create customer.', 'leaky-paywall' ),
 			);

@@ -1157,6 +1157,50 @@ class Leaky_Paywall_Settings
 			}
 		}
 
+		/**
+		 * Name the Stripe fields that were not saved because their value isn't
+		 * a Stripe key, most often because a password manager filled them.
+		 */
+		private function output_stripe_key_notice()
+		{
+			$fields = get_transient('leaky_paywall_stripe_key_notice_' . get_current_user_id());
+
+			if (empty($fields) || !is_array($fields)) {
+				return;
+			}
+
+			delete_transient('leaky_paywall_stripe_key_notice_' . get_current_user_id());
+
+			$all    = $this->get_stripe_key_fields();
+			$labels = array();
+
+			foreach ($fields as $field) {
+				if (isset($all[$field])) {
+					$labels[] = $all[$field]['label'];
+				}
+			}
+
+			if (empty($labels)) {
+				return;
+			}
+			?>
+			<div class="notice notice-error">
+				<p>
+					<?php
+					echo esc_html(
+						sprintf(
+							/* Translators: %s: comma-separated list of setting names, such as "Test Publishable Key, Test Secret Key" */
+							__('These Stripe settings were not saved because the value is not a Stripe key: %s. The previous value was kept.', 'leaky-paywall'),
+							implode(', ', $labels)
+						)
+					);
+					?>
+				</p>
+				<p><?php esc_html_e('Copy the keys from Developers > API keys in your Stripe dashboard (publishable keys start with pk_, secret keys with sk_ or rk_, and signing secrets with whsec_). If your browser offered to fill in a login on this page, dismiss it, because it fills these fields with your WordPress email and password.', 'leaky-paywall'); ?></p>
+			</div>
+			<?php
+		}
+
 		public function output_payments_settings($current_section)
 		{
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- reads request parameters to choose what to show or where to go; reviewed for 5.3.3, nothing here acts on them without its own check.
@@ -1168,6 +1212,7 @@ class Leaky_Paywall_Settings
 			$settings = $this->get_settings();
 
 			$this->output_gateway_removed_notice();
+			$this->output_stripe_key_notice();
 
 			if ( isset( $_GET['lp_stripe_disconnected'] ) ) { ?>
 				<div class="notice notice-success is-dismissible">
@@ -1344,22 +1389,22 @@ class Leaky_Paywall_Settings
 
 						<tr <?php echo ! $show_live_key_inputs ? 'class="leaky_paywall_hidden"' : ''; ?>>
 							<th><?php esc_html_e('Live Publishable Key', 'leaky-paywall'); ?></th>
-							<td><input type="text" id="live_publishable_key" class="regular-text" name="live_publishable_key" value="<?php echo esc_attr($settings['live_publishable_key']); ?>" /></td>
+							<td><input type="text" id="live_publishable_key" class="regular-text" name="live_publishable_key" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" value="<?php echo esc_attr($settings['live_publishable_key']); ?>" /></td>
 						</tr>
 
 						<tr <?php echo ! $show_live_key_inputs ? 'class="leaky_paywall_hidden"' : ''; ?>>
 							<th><?php esc_html_e('Live Secret Key', 'leaky-paywall'); ?></th>
-							<td><input type="password" id="live_secret_key" class="regular-text" name="live_secret_key" value="<?php echo esc_attr($settings['live_secret_key']); ?>" /></td>
+							<td><input type="password" id="live_secret_key" class="regular-text" name="live_secret_key" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" value="<?php echo esc_attr($settings['live_secret_key']); ?>" /></td>
 						</tr>
 
 						<tr>
 							<th><?php esc_html_e('Test Publishable Key', 'leaky-paywall'); ?></th>
-							<td><input type="text" id="test_publishable_key" class="regular-text" name="test_publishable_key" value="<?php echo esc_attr($settings['test_publishable_key']); ?>" /></td>
+							<td><input type="text" id="test_publishable_key" class="regular-text" name="test_publishable_key" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" value="<?php echo esc_attr($settings['test_publishable_key']); ?>" /></td>
 						</tr>
 
 						<tr>
 							<th><?php esc_html_e('Test Secret Key', 'leaky-paywall'); ?></th>
-							<td><input type="password" id="test_secret_key" class="regular-text" name="test_secret_key" value="<?php echo esc_attr($settings['test_secret_key']); ?>" /></td>
+							<td><input type="password" id="test_secret_key" class="regular-text" name="test_secret_key" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" value="<?php echo esc_attr($settings['test_secret_key']); ?>" /></td>
 						</tr>
 
 						<tr>
@@ -1379,12 +1424,12 @@ class Leaky_Paywall_Settings
 
 						<tr>
 							<th><?php esc_html_e('Test Signing Secret', 'leaky-paywall'); ?></th>
-							<td><input type="password" id="test_signing_secret" class="regular-text" name="test_signing_secret" value="<?php echo esc_attr($settings['test_signing_secret']); ?>" /></td>
+							<td><input type="password" id="test_signing_secret" class="regular-text" name="test_signing_secret" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" value="<?php echo esc_attr($settings['test_signing_secret']); ?>" /></td>
 						</tr>
 
 						<tr>
 							<th><?php esc_html_e('Live Signing Secret', 'leaky-paywall'); ?></th>
-							<td><input type="password" id="live_signing_secret" class="regular-text" name="live_signing_secret" value="<?php echo esc_attr($settings['live_signing_secret']); ?>" /></td>
+							<td><input type="password" id="live_signing_secret" class="regular-text" name="live_signing_secret" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" value="<?php echo esc_attr($settings['live_signing_secret']); ?>" /></td>
 						</tr>
 
 						<tr>
@@ -2183,20 +2228,25 @@ The %sitename% Team';
 					$settings['manual_payment_title'] = sanitize_text_field(wp_unslash($_POST['manual_payment_title']));
 				}
 
-				if (isset($_POST['live_secret_key'])) {
-					$settings['live_secret_key'] = apply_filters('zeen101_demo_stripe_live_secret_key', sanitize_text_field(wp_unslash($_POST['live_secret_key'])));
-				}
+				// A password manager can fill these with the admin's email and
+				// password, and every checkout then fails with "Could not create
+				// customer." Keep the previous value for anything that isn't a
+				// Stripe key of the right kind, and say so on the Payments tab.
+				$rejected_stripe_keys = array();
 
-				if (isset($_POST['live_publishable_key'])) {
-					$settings['live_publishable_key'] = apply_filters('zeen101_demo_stripe_live_publishable_key', sanitize_text_field(wp_unslash($_POST['live_publishable_key'])));
-				}
+				foreach ($this->get_stripe_key_fields() as $field => $rules) {
+					if (!isset($_POST[$field])) {
+						continue;
+					}
 
-				if (isset($_POST['test_secret_key'])) {
-					$settings['test_secret_key'] = apply_filters('zeen101_demo_stripe_test_secret_key', sanitize_text_field(wp_unslash($_POST['test_secret_key'])));
-				}
+					$value = trim(sanitize_text_field(wp_unslash($_POST[$field])));
 
-				if (isset($_POST['test_publishable_key'])) {
-					$settings['test_publishable_key'] = apply_filters('zeen101_demo_stripe_test_publishable_key', sanitize_text_field(wp_unslash($_POST['test_publishable_key'])));
+					if ('' !== $value && !$this->stripe_key_has_prefix($value, $rules['prefixes'])) {
+						$rejected_stripe_keys[] = $field;
+						continue;
+					}
+
+					$settings[$field] = $rules['filter'] ? apply_filters($rules['filter'], $value) : $value;
 				}
 
 				if (isset($_POST['enable_stripe_elements'])) {
@@ -2209,13 +2259,7 @@ The %sitename% Team';
 					$settings['stripe_webhooks_enabled'] = 'off';
 				}
 
-				if (isset($_POST['test_signing_secret'])) {
-					$settings['test_signing_secret'] = sanitize_text_field(wp_unslash($_POST['test_signing_secret']));
-				}
-
-				if (isset($_POST['live_signing_secret'])) {
-					$settings['live_signing_secret'] = sanitize_text_field(wp_unslash($_POST['live_signing_secret']));
-				}
+				$this->queue_stripe_key_notice($rejected_stripe_keys);
 
 				if (isset($_POST['enable_apple_pay'])) {
 					$settings['enable_apple_pay'] = sanitize_text_field(wp_unslash($_POST['enable_apple_pay']));
@@ -2463,6 +2507,79 @@ The %sitename% Team';
 		 * @param array $previous Gateways enabled before this save.
 		 * @param array $current  Gateways enabled after this save.
 		 */
+		/**
+		 * The Stripe key and signing secret fields on the Payments tab, with
+		 * the prefixes a real value for each one starts with.
+		 *
+		 * @return array
+		 */
+		private function get_stripe_key_fields()
+		{
+			return array(
+				'live_publishable_key' => array(
+					'label'    => __('Live Publishable Key', 'leaky-paywall'),
+					'prefixes' => array('pk_live_'),
+					'filter'   => 'zeen101_demo_stripe_live_publishable_key',
+				),
+				'live_secret_key'      => array(
+					'label'    => __('Live Secret Key', 'leaky-paywall'),
+					'prefixes' => array('sk_live_', 'rk_live_'),
+					'filter'   => 'zeen101_demo_stripe_live_secret_key',
+				),
+				'test_publishable_key' => array(
+					'label'    => __('Test Publishable Key', 'leaky-paywall'),
+					'prefixes' => array('pk_test_'),
+					'filter'   => 'zeen101_demo_stripe_test_publishable_key',
+				),
+				'test_secret_key'      => array(
+					'label'    => __('Test Secret Key', 'leaky-paywall'),
+					'prefixes' => array('sk_test_', 'rk_test_'),
+					'filter'   => 'zeen101_demo_stripe_test_secret_key',
+				),
+				'test_signing_secret'  => array(
+					'label'    => __('Test Signing Secret', 'leaky-paywall'),
+					'prefixes' => array('whsec_'),
+					'filter'   => '',
+				),
+				'live_signing_secret'  => array(
+					'label'    => __('Live Signing Secret', 'leaky-paywall'),
+					'prefixes' => array('whsec_'),
+					'filter'   => '',
+				),
+			);
+		}
+
+		/**
+		 * @param string $value    Submitted value.
+		 * @param array  $prefixes Prefixes a valid value starts with.
+		 * @return bool
+		 */
+		private function stripe_key_has_prefix($value, $prefixes)
+		{
+			foreach ($prefixes as $prefix) {
+				if (0 === strpos($value, $prefix)) {
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		/**
+		 * Remember which Stripe fields were not saved, so the Payments tab can
+		 * name them when it renders.
+		 *
+		 * @param array $fields Rejected field names.
+		 */
+		private function queue_stripe_key_notice($fields)
+		{
+			if (empty($fields)) {
+				return;
+			}
+
+			set_transient('leaky_paywall_stripe_key_notice_' . get_current_user_id(), $fields, MINUTE_IN_SECONDS * 5);
+		}
+
 		private function queue_gateway_removed_notice($previous, $current)
 		{
 
