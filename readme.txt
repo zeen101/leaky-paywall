@@ -3,7 +3,7 @@ Contributors: zeen101, layotte, pericson, endocreative
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.3.11
+Stable tag: 5.3.12
 Tags: paywall, metered paywall, subscription plugin, membership, content restriction
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -187,6 +187,13 @@ It's our name for the wall that asks for an email address before the next articl
 10. Leaky Paywall account page for subscribers to manage their account information
 
 == Changelog ==
+
+= 5.3.12 =
+* Fix: On sites using the JavaScript restriction method, articles no longer stay blank when the access check can't run. If the check doesn't respond in time, the article shows. If the check's script is blocked entirely, readers see a notice and the subscribe prompt instead of an empty page.
+* Fix: On iPhone, the List Builder form's buttons no longer sit hidden behind Safari's toolbar.
+* Improvement: Subscribers with a Paused status now show as Paused on the My Account page and in the subscriber list, with a Paused filter in the admin.
+* Improvement: The Paywall Pete card on the settings page is replaced with a Need help? card that searches the Leaky Paywall docs and links to the help center.
+* Developer: New filters for the subscriber status shown in the admin and for the Status and Expiration text on the My Account page.
 
 = 5.3.11 =
 * Improvement: Lead In Elements now counts the paragraphs and images inside page builder layouts such as Elementor and block Groups. Previously, a post built with a page builder could show the whole article as the teaser.

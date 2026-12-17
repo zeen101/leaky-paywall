@@ -93,10 +93,20 @@ class Leaky_Paywall_Settings
 
 				<div class="leaky-paywall-sidebar" style="float: right; width: 23%; margin-top: 65px;">
 
-					<div class="leaky-paywall-sidebar-widget">
-						<h3>Questions? Ask Paywall Pete!</h3>
-						<p>Our brand new AI helper, powered by Delphi AI. Trained on 1M+ words from our docs, podcasts, and articles to answer your Leaky Paywall questions.</p>
-						<a target="_blank" href="https://leakypaywall.com/paywall-pete/">Ask Paywall Pete<span class="dashicons dashicons-external"></span></a>
+					<div class="leaky-paywall-sidebar-widget leaky-paywall-help-widget">
+						<h3><?php esc_html_e('Need help?', 'leaky-paywall'); ?></h3>
+						<p><?php esc_html_e('Search the Leaky Paywall docs for setup guides, how-tos and troubleshooting.', 'leaky-paywall'); ?></p>
+						<form class="leaky-paywall-help-search" action="https://docs.leakypaywall.com/search" method="get" target="_blank" role="search">
+							<label class="screen-reader-text" for="leaky-paywall-help-query"><?php esc_html_e('Search the docs', 'leaky-paywall'); ?></label>
+							<input type="search" id="leaky-paywall-help-query" name="query" placeholder="<?php esc_attr_e('e.g. webhooks', 'leaky-paywall'); ?>" />
+							<button type="submit" class="button"><?php esc_html_e('Search', 'leaky-paywall'); ?></button>
+						</form>
+						<?php if (leaky_paywall_is_pro()) { ?>
+							<p><?php esc_html_e('Your Pro plan includes priority support and a one-on-one strategy meeting. Use Contact in the help center to ask a question or book your meeting.', 'leaky-paywall'); ?></p>
+						<?php } else { ?>
+							<p><?php esc_html_e('Can\'t find the answer? Use Contact in the help center to reach support.', 'leaky-paywall'); ?></p>
+						<?php } ?>
+						<a target="_blank" href="https://docs.leakypaywall.com/"><?php esc_html_e('Open the help center', 'leaky-paywall'); ?><span class="dashicons dashicons-external"></span></a>
 					</div>
 
 					<style>
@@ -105,6 +115,25 @@ class Leaky_Paywall_Settings
 							margin-left: 4px;
 							font-size: 16px;
 							text-decoration: none;
+						}
+
+						.leaky-paywall-help-search {
+							display: flex;
+							gap: 6px;
+							margin: 0 0 12px;
+						}
+
+						.leaky-paywall-help-search input[type="search"] {
+							flex: 1;
+							min-width: 0;
+						}
+
+						/* The sidebar's .button is a full-width call to action; keep this one beside the field. */
+						.leaky-paywall-sidebar-widget .leaky-paywall-help-search .button {
+							width: auto;
+							flex: 0 0 auto;
+							padding: 0 12px;
+							text-transform: none;
 						}
 					</style>
 
