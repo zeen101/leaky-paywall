@@ -15,6 +15,7 @@
      bottom: 0;
      /* height: calc(100vh - 52px); */
      height: 100vh;
+     height: 100dvh;
      overflow-x: hidden;
  }
 
@@ -49,7 +50,9 @@
      bottom: 0;
      height: auto;
      min-height: calc(100vh - 350px);
+     min-height: calc(100dvh - 350px);
      max-height: 100vh;
+     max-height: 100dvh;
      overflow-y: auto;
      box-sizing: border-box;
  }
@@ -58,6 +61,17 @@
      .Slider__InnerContainer {
          padding-top: 40px;
          padding-bottom: 40px;
+     }
+ }
+
+ /* iOS Safari draws its bottom toolbar over the page, and the page is locked
+    while the panel is open, so the toolbar can't collapse. Keep the last
+    button clear of it. */
+ @supports (-webkit-touch-callout: none) {
+     @media (max-width: 768px) {
+         .Slider .Slider__InnerContainer--scrolled {
+             padding-bottom: 140px;
+         }
      }
  }
 
@@ -260,8 +274,10 @@
 
  #lplb-portal {
     min-height: 50vh;
+    min-height: 50dvh;
     position: fixed;
     top: 100vh;
+    top: 100dvh;
     width: 100%;
     z-index: 9998;
     -webkit-transform: translateY(0);
@@ -275,6 +291,7 @@
     -webkit-transform: translateY(-50vh);
     -ms-transform: translateY(-50vh);
     transform: translateY(-50vh);
+    transform: translateY(-50dvh);
  }
 
  @media (max-width: 768px) {
