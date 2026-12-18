@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leaky Paywall 5.3.12\n"
+"Project-Id-Version: Leaky Paywall 5.3.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/leaky-paywall\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T21:03:19+00:00\n"
+"POT-Creation-Date: 2026-12-18T18:26:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: leaky-paywall\n"
@@ -322,7 +322,7 @@ msgstr ""
 #: include/admin/subscribers/subscriber.php:628
 #: include/admin/subscribers/subscriber.php:948
 #: include/admin/tools/tools.php:263
-#: include/registration-functions.php:1381
+#: include/registration-functions.php:1382
 #: shortcodes.php:359
 #: templates/shortcode-account.php:294
 msgid "Payment Method"
@@ -435,7 +435,7 @@ msgstr ""
 #: functions.php:2272
 #: functions.php:3597
 #: include/admin/lp-transaction.php:314
-#: include/admin/settings/settings.php:1830
+#: include/admin/settings/settings.php:1875
 #: include/admin/subscribers/class-lp-subscriber-list-table.php:603
 msgid "Free Registration"
 msgstr ""
@@ -587,7 +587,7 @@ msgstr ""
 
 #: functions.php:3162
 #: functions.php:3215
-#: include/admin/settings/settings.php:1902
+#: include/admin/settings/settings.php:1947
 msgid "Failed Security Check"
 msgstr ""
 
@@ -1677,17 +1677,17 @@ msgid "You have been reading since %s."
 msgstr ""
 
 #: functions.php:6856
-#: include/admin/settings/settings.php:1740
+#: include/admin/settings/settings.php:1785
 msgid "Get full access"
 msgstr ""
 
 #: functions.php:6857
-#: include/admin/settings/settings.php:1741
+#: include/admin/settings/settings.php:1786
 msgid "Read everything we publish and support our work."
 msgstr ""
 
 #: functions.php:6858
-#: include/admin/settings/settings.php:1742
+#: include/admin/settings/settings.php:1787
 msgid "See subscription options"
 msgstr ""
 
@@ -2487,8 +2487,8 @@ msgstr ""
 #: include/admin/onboarding/class-onboarding.php:205
 #: include/admin/onboarding/templates/pages.php:19
 #: include/class-lp-nag-impressions.php:232
-#: include/gateways/gateway-functions.php:308
-#: include/gateways/gateway-functions.php:326
+#: include/gateways/gateway-functions.php:351
+#: include/gateways/gateway-functions.php:369
 #: include/gateways/paypal/functions.php:35
 #: include/gateways/stripe/functions.php:143
 #: include/gateways/stripe/functions.php:169
@@ -2646,7 +2646,7 @@ msgid "Month"
 msgstr ""
 
 #: include/admin/onboarding/templates/restrictions.php:39
-#: include/registration-functions.php:1399
+#: include/registration-functions.php:1400
 msgid "Year"
 msgstr ""
 
@@ -3233,287 +3233,303 @@ msgid_plural "%1$s is no longer offered to new subscribers. Your %2$s existing %
 msgstr[0] ""
 msgstr[1] ""
 
-#: include/admin/settings/settings.php:1174
+#. Translators: %s: comma-separated list of setting names, such as "Test Publishable Key, Test Secret Key"
+#: include/admin/settings/settings.php:1193
+#, php-format
+msgid "These Stripe settings were not saved because the value is not a Stripe key: %s. The previous value was kept."
+msgstr ""
+
+#: include/admin/settings/settings.php:1199
+msgid "Copy the keys from Developers > API keys in your Stripe dashboard (publishable keys start with pk_, secret keys with sk_ or rk_, and signing secrets with whsec_). If your browser offered to fill in a login on this page, dismiss it, because it fills these fields with your WordPress email and password."
+msgstr ""
+
+#: include/admin/settings/settings.php:1219
 msgid "Stripe has been disconnected."
 msgstr ""
 
-#: include/admin/settings/settings.php:1180
+#: include/admin/settings/settings.php:1225
 msgid "Stripe was not connected because this site already accepts payments with your own Stripe keys. Your keys have not been changed."
 msgstr ""
 
-#: include/admin/settings/settings.php:1186
+#: include/admin/settings/settings.php:1231
 msgid "Payment Gateway Settings"
 msgstr ""
 
-#: include/admin/settings/settings.php:1191
+#: include/admin/settings/settings.php:1236
 msgid "Test Mode"
 msgstr ""
 
-#: include/admin/settings/settings.php:1194
+#: include/admin/settings/settings.php:1239
 msgid "Use the test gateway environment for transactions."
 msgstr ""
 
-#: include/admin/settings/settings.php:1208
+#: include/admin/settings/settings.php:1253
 msgid "Enabled Gateways"
 msgstr ""
 
-#: include/admin/settings/settings.php:1244
+#: include/admin/settings/settings.php:1289
 msgid "Manual Payment Settings"
 msgstr ""
 
-#: include/admin/settings/settings.php:1249
+#: include/admin/settings/settings.php:1294
 msgid "Title"
 msgstr ""
 
-#: include/admin/settings/settings.php:1252
+#: include/admin/settings/settings.php:1297
 msgid "The title the user sees during registration."
 msgstr ""
 
-#: include/admin/settings/settings.php:1275
+#: include/admin/settings/settings.php:1320
 msgid "Stripe Settings"
 msgstr ""
 
-#: include/admin/settings/settings.php:1280
+#: include/admin/settings/settings.php:1325
 msgid "Connection Status"
 msgstr ""
 
-#: include/admin/settings/settings.php:1285
+#: include/admin/settings/settings.php:1330
 msgid "Are you sure you want to disconnect your Stripe account?"
 msgstr ""
 
-#: include/admin/settings/settings.php:1285
+#: include/admin/settings/settings.php:1330
 msgid "Disconnect"
 msgstr ""
 
-#: include/admin/settings/settings.php:1299
+#: include/admin/settings/settings.php:1344
 msgid "Your Stripe account is connected for live payments. You are currently in test mode using your test keys."
 msgstr ""
 
-#: include/admin/settings/settings.php:1324
+#: include/admin/settings/settings.php:1369
 msgid "Your Stripe account is connected and accepting live payments."
 msgstr ""
 
-#: include/admin/settings/settings.php:1330
+#: include/admin/settings/settings.php:1375
 msgid "You do not have access to the account, or it does not exist."
 msgstr ""
 
-#: include/admin/settings/settings.php:1330
-#: include/admin/settings/settings.php:1335
+#: include/admin/settings/settings.php:1375
+#: include/admin/settings/settings.php:1380
 msgid "Connect with Stripe"
 msgstr ""
 
-#: include/admin/settings/settings.php:1336
+#: include/admin/settings/settings.php:1381
 msgid "Connect your Stripe account when you are ready to accept live payments. 10% per-transaction fee + Stripe fees."
 msgstr ""
 
-#: include/admin/settings/settings.php:1346
+#: include/admin/settings/settings.php:1391
+#: include/admin/settings/settings.php:2520
 msgid "Live Publishable Key"
 msgstr ""
 
-#: include/admin/settings/settings.php:1351
+#: include/admin/settings/settings.php:1396
+#: include/admin/settings/settings.php:2525
 msgid "Live Secret Key"
 msgstr ""
 
-#: include/admin/settings/settings.php:1356
+#: include/admin/settings/settings.php:1401
+#: include/admin/settings/settings.php:2530
 msgid "Test Publishable Key"
 msgstr ""
 
-#: include/admin/settings/settings.php:1361
+#: include/admin/settings/settings.php:1406
+#: include/admin/settings/settings.php:2535
 msgid "Test Secret Key"
 msgstr ""
 
-#: include/admin/settings/settings.php:1366
+#: include/admin/settings/settings.php:1411
 msgid "Stripe Webhook URL"
 msgstr ""
 
-#: include/admin/settings/settings.php:1373
+#: include/admin/settings/settings.php:1418
 msgid "Stripe Webhooks Enabled"
 msgstr ""
 
-#: include/admin/settings/settings.php:1376
+#: include/admin/settings/settings.php:1421
 msgid "I have enabled the Leaky Paywall webhook URL in my Stripe account."
 msgstr ""
 
-#: include/admin/settings/settings.php:1376
+#: include/admin/settings/settings.php:1421
 msgid "View Instructions"
 msgstr ""
 
-#: include/admin/settings/settings.php:1381
+#: include/admin/settings/settings.php:1426
+#: include/admin/settings/settings.php:2540
 msgid "Test Signing Secret"
 msgstr ""
 
-#: include/admin/settings/settings.php:1386
+#: include/admin/settings/settings.php:1431
+#: include/admin/settings/settings.php:2545
 msgid "Live Signing Secret"
 msgstr ""
 
-#: include/admin/settings/settings.php:1391
+#: include/admin/settings/settings.php:1436
 msgid "Automatic Tax"
 msgstr ""
 
-#: include/admin/settings/settings.php:1394
+#: include/admin/settings/settings.php:1439
 msgid "Automatically calculate tax on subscriptions and one-time payments using Stripe Tax."
 msgstr ""
 
-#: include/admin/settings/settings.php:1394
+#: include/admin/settings/settings.php:1439
 msgid "Requires Stripe Tax activation"
 msgstr ""
 
-#: include/admin/settings/settings.php:1399
+#: include/admin/settings/settings.php:1444
 msgid "Tax Behavior"
 msgstr ""
 
-#: include/admin/settings/settings.php:1405
+#: include/admin/settings/settings.php:1450
 msgid "When set to exclusive, tax is added to the subtotal. If set to inclusive, the amount your buyer pays never changes (even if the tax rate varies). Applies to one-time payments only. For recurring subscriptions, tax behavior is set on the price in the Stripe Dashboard."
 msgstr ""
 
-#: include/admin/settings/settings.php:1418
+#: include/admin/settings/settings.php:1463
 #: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:1017
-#: include/registration-functions.php:1103
+#: include/registration-functions.php:1104
 #: shortcodes.php:402
 #: templates/shortcode-account.php:379
 msgid "Billing Address"
 msgstr ""
 
-#: include/admin/settings/settings.php:1421
+#: include/admin/settings/settings.php:1466
 msgid "Display Stripe billing address fields on the registration form. Required when Automatic Tax is enabled."
 msgstr ""
 
-#: include/admin/settings/settings.php:1426
+#: include/admin/settings/settings.php:1471
 msgid "Customer Portal"
 msgstr ""
 
-#: include/admin/settings/settings.php:1429
+#: include/admin/settings/settings.php:1474
 msgid "Enable Stripe Customer Portal access on the My Account page for managing recurring payment information."
 msgstr ""
 
-#: include/admin/settings/settings.php:1434
+#: include/admin/settings/settings.php:1479
 msgid "Restrict Stripe Assets"
 msgstr ""
 
-#: include/admin/settings/settings.php:1437
+#: include/admin/settings/settings.php:1482
 msgid "Only load Stripe.com hosted assets on pages that specifically utilize Stripe functionality."
 msgstr ""
 
-#: include/admin/settings/settings.php:1453
+#: include/admin/settings/settings.php:1498
 msgid "PayPal Standard Settings"
 msgstr ""
 
-#: include/admin/settings/settings.php:1458
+#: include/admin/settings/settings.php:1503
 msgid "Merchant ID"
 msgstr ""
 
-#: include/admin/settings/settings.php:1461
+#: include/admin/settings/settings.php:1506
 msgid "Need help setting up PayPal?"
 msgstr ""
 
-#: include/admin/settings/settings.php:1461
+#: include/admin/settings/settings.php:1506
 msgid "See our guide."
 msgstr ""
 
-#: include/admin/settings/settings.php:1466
+#: include/admin/settings/settings.php:1511
 msgid "API Username"
 msgstr ""
 
-#: include/admin/settings/settings.php:1473
+#: include/admin/settings/settings.php:1518
 msgid "API Password"
 msgstr ""
 
-#: include/admin/settings/settings.php:1480
+#: include/admin/settings/settings.php:1525
 msgid "API Signature"
 msgstr ""
 
-#: include/admin/settings/settings.php:1487
+#: include/admin/settings/settings.php:1532
 msgid "Image URL"
 msgstr ""
 
-#: include/admin/settings/settings.php:1490
+#: include/admin/settings/settings.php:1535
 msgid "Enter the URL to a 150x50px image displayed as your logo in the upper left corner of the Paypal checkout pages."
 msgstr ""
 
-#: include/admin/settings/settings.php:1495
+#: include/admin/settings/settings.php:1540
 msgid "Live IPN"
 msgstr ""
 
-#: include/admin/settings/settings.php:1502
+#: include/admin/settings/settings.php:1547
 msgid "Sandbox Merchant ID"
 msgstr ""
 
-#: include/admin/settings/settings.php:1505
+#: include/admin/settings/settings.php:1550
 msgid "Use PayPal Sandbox Email Address in lieu of Merchant ID"
 msgstr ""
 
-#: include/admin/settings/settings.php:1510
+#: include/admin/settings/settings.php:1555
 msgid "Sandbox API Username"
 msgstr ""
 
-#: include/admin/settings/settings.php:1517
+#: include/admin/settings/settings.php:1562
 msgid "Sandbox API Password"
 msgstr ""
 
-#: include/admin/settings/settings.php:1524
+#: include/admin/settings/settings.php:1569
 msgid "Sandbox API Signature"
 msgstr ""
 
-#: include/admin/settings/settings.php:1531
+#: include/admin/settings/settings.php:1576
 msgid "Sandbox IPN"
 msgstr ""
 
-#: include/admin/settings/settings.php:1543
+#: include/admin/settings/settings.php:1588
 msgid "Currency Options"
 msgstr ""
 
-#: include/admin/settings/settings.php:1548
+#: include/admin/settings/settings.php:1593
 msgid "Currency"
 msgstr ""
 
-#: include/admin/settings/settings.php:1558
+#: include/admin/settings/settings.php:1603
 msgid "This controls which currency payment gateways will take payments in."
 msgstr ""
 
-#: include/admin/settings/settings.php:1563
+#: include/admin/settings/settings.php:1608
 msgid "Currency Position"
 msgstr ""
 
-#: include/admin/settings/settings.php:1576
+#: include/admin/settings/settings.php:1621
 msgid "Thousand Separator"
 msgstr ""
 
-#: include/admin/settings/settings.php:1583
+#: include/admin/settings/settings.php:1628
 msgid "Decimal Separator"
 msgstr ""
 
-#: include/admin/settings/settings.php:1590
+#: include/admin/settings/settings.php:1635
 msgid "Number of Decimals"
 msgstr ""
 
 #. translators: 1: account URL, 2: extensions URL
-#: include/admin/settings/settings.php:1628
+#: include/admin/settings/settings.php:1673
 #, php-format
 msgid "Enter your extension license keys here to receive updates. If your license has expired, <a href=\"%1$s\">login to renew</a>. <a href=\"%2$s\" target=\"_blank\">Browse all extensions</a>."
 msgstr ""
 
-#: include/admin/settings/settings.php:1642
+#: include/admin/settings/settings.php:1687
 msgid "Getting Started"
 msgstr ""
 
-#: include/admin/settings/settings.php:1648
+#: include/admin/settings/settings.php:1693
 msgid "Setting Up Stripe in Leaky Paywall"
 msgstr ""
 
-#: include/admin/settings/settings.php:1652
+#: include/admin/settings/settings.php:1697
 msgid "Documentation Articles"
 msgstr ""
 
-#: include/admin/settings/settings.php:1737
+#: include/admin/settings/settings.php:1782
 msgid "<a href=\"{{SUBSCRIBE_URL}}\">Subscribe</a> or <a href=\"{{LOGIN_URL}}\">log in</a> to read the rest of this content."
 msgstr ""
 
-#: include/admin/settings/settings.php:1738
+#: include/admin/settings/settings.php:1783
 msgid "You must <a href=\"{{SUBSCRIBE_URL}}\">upgrade your account</a> to read the rest of this content."
 msgstr ""
 
 #. translators: %sitename% is an email tag replaced with the site name. Keep it as is.
-#: include/admin/settings/settings.php:1759
+#: include/admin/settings/settings.php:1804
 #: include/emails/class-lp-email-new-subscriber.php:22
 #, php-format
 msgid "Welcome to %sitename%"
@@ -3721,7 +3737,7 @@ msgstr ""
 
 #: include/admin/subscribers/subscriber.php:421
 #: include/admin/subscribers/subscriber.php:830
-#: include/registration-functions.php:1092
+#: include/registration-functions.php:1093
 #: shortcodes.php:904
 #: templates/shortcode-account.php:319
 msgid "First Name"
@@ -3729,7 +3745,7 @@ msgstr ""
 
 #: include/admin/subscribers/subscriber.php:425
 #: include/admin/subscribers/subscriber.php:834
-#: include/registration-functions.php:1096
+#: include/registration-functions.php:1097
 #: shortcodes.php:909
 #: templates/shortcode-account.php:325
 msgid "Last Name"
@@ -4552,6 +4568,12 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
+#: include/gateways/class-leaky-paywall-payment-gateway-manual.php:54
+#: include/gateways/gateway-functions.php:113
+#: include/gateways/gateway-functions.php:125
+msgid "This payment method is not available. Please choose another one."
+msgstr ""
+
 #: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:77
 #: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:126
 #: include/gateways/class-leaky-paywall-payment-gateway-stripe.php:149
@@ -4600,12 +4622,12 @@ msgstr ""
 msgid "This subscription level requires payment."
 msgstr ""
 
-#: include/gateways/gateway-functions.php:324
+#: include/gateways/gateway-functions.php:367
 msgid "Subscribe with Paypal"
 msgstr ""
 
 #: include/gateways/stripe/functions.php:279
-#: include/registration-functions.php:1479
+#: include/registration-functions.php:1480
 msgid "There was an error. Please try again."
 msgstr ""
 
@@ -4959,17 +4981,17 @@ msgid "This page has expired. Please refresh the page and try again."
 msgstr ""
 
 #: include/registration-functions.php:328
-#: include/registration-functions.php:956
+#: include/registration-functions.php:957
 msgid "Please enter your first name"
 msgstr ""
 
 #: include/registration-functions.php:334
-#: include/registration-functions.php:960
+#: include/registration-functions.php:961
 msgid "Please enter your last name"
 msgstr ""
 
 #: include/registration-functions.php:340
-#: include/registration-functions.php:964
+#: include/registration-functions.php:965
 msgid "Invalid email"
 msgstr ""
 
@@ -4980,7 +5002,7 @@ msgid "An account with this email already exists. <a href=\"%1$s\">Log in</a> to
 msgstr ""
 
 #: include/registration-functions.php:364
-#: include/registration-functions.php:969
+#: include/registration-functions.php:970
 msgid "Invalid username"
 msgstr ""
 
@@ -4989,17 +5011,17 @@ msgid "Username already exists. Please log in or try a different one."
 msgstr ""
 
 #: include/registration-functions.php:377
-#: include/registration-functions.php:974
+#: include/registration-functions.php:975
 msgid "Please enter a password"
 msgstr ""
 
 #: include/registration-functions.php:383
-#: include/registration-functions.php:978
+#: include/registration-functions.php:979
 msgid "Passwords do not match"
 msgstr ""
 
 #: include/registration-functions.php:389
-#: include/registration-functions.php:948
+#: include/registration-functions.php:949
 msgid "You must agree to the terms and conditions."
 msgstr ""
 
@@ -5007,147 +5029,147 @@ msgstr ""
 msgid "This subscription can't be purchased right now. Please contact us so we can fix it."
 msgstr ""
 
-#: include/registration-functions.php:467
-#: include/registration-functions.php:683
+#: include/registration-functions.php:468
+#: include/registration-functions.php:684
 msgid "Could not create customer."
 msgstr ""
 
-#: include/registration-functions.php:645
-#: include/registration-functions.php:651
+#: include/registration-functions.php:646
+#: include/registration-functions.php:652
 msgid "Could not retrieve customer."
 msgstr ""
 
-#: include/registration-functions.php:732
+#: include/registration-functions.php:733
 msgid "It looks like a signup for this email was started a few minutes ago. Please check your inbox for confirmation, or contact us if you need help."
 msgstr ""
 
-#: include/registration-functions.php:753
+#: include/registration-functions.php:754
 msgid "Could not create subscription"
 msgstr ""
 
-#: include/registration-functions.php:805
+#: include/registration-functions.php:806
 msgid "Could not create payment intent."
 msgstr ""
 
-#: include/registration-functions.php:914
+#: include/registration-functions.php:915
 msgid "Your submission could not be processed."
 msgstr ""
 
 #. Translators: %s - login url
-#: include/registration-functions.php:985
+#: include/registration-functions.php:986
 #, php-format
 msgid "Email already registered. Please <a href=\"%s\">login</a>."
 msgstr ""
 
-#: include/registration-functions.php:989
+#: include/registration-functions.php:990
 msgid "Username already taken"
 msgstr ""
 
-#: include/registration-functions.php:993
+#: include/registration-functions.php:994
 msgid "Please enter a username"
 msgstr ""
 
-#: include/registration-functions.php:1028
+#: include/registration-functions.php:1029
 #: shortcodes.php:413
 #: templates/shortcode-account.php:390
 msgid "Name on Card"
 msgstr ""
 
-#: include/registration-functions.php:1033
-#: include/registration-functions.php:1384
+#: include/registration-functions.php:1034
+#: include/registration-functions.php:1385
 msgid "Card Number"
 msgstr ""
 
-#: include/registration-functions.php:1038
-#: include/registration-functions.php:1410
+#: include/registration-functions.php:1039
+#: include/registration-functions.php:1411
 msgid "CVC"
 msgstr ""
 
-#: include/registration-functions.php:1043
+#: include/registration-functions.php:1044
 msgid "Card Zip or Postal Code"
 msgstr ""
 
-#: include/registration-functions.php:1048
+#: include/registration-functions.php:1049
 msgid "Expiration (MM/YYYY)"
 msgstr ""
 
-#: include/registration-functions.php:1089
+#: include/registration-functions.php:1090
 msgid "Billing Name"
 msgstr ""
 
-#: include/registration-functions.php:1093
+#: include/registration-functions.php:1094
 msgid "Jane"
 msgstr ""
 
-#: include/registration-functions.php:1097
+#: include/registration-functions.php:1098
 msgid "Doe"
 msgstr ""
 
-#: include/registration-functions.php:1106
+#: include/registration-functions.php:1107
 msgid "Address"
 msgstr ""
 
-#: include/registration-functions.php:1112
+#: include/registration-functions.php:1113
 #: shortcodes.php:422
 #: templates/shortcode-account.php:402
 msgid "City"
 msgstr ""
 
-#: include/registration-functions.php:1116
+#: include/registration-functions.php:1117
 msgid "State"
 msgstr ""
 
-#: include/registration-functions.php:1120
+#: include/registration-functions.php:1121
 msgid "ZIP"
 msgstr ""
 
-#: include/registration-functions.php:1126
+#: include/registration-functions.php:1127
 msgid "Country"
 msgstr ""
 
-#: include/registration-functions.php:1390
+#: include/registration-functions.php:1391
 msgid "Expiry Month"
 msgstr ""
 
-#: include/registration-functions.php:1495
+#: include/registration-functions.php:1496
 msgid "This email is invalid. Please enter a different email."
 msgstr ""
 
-#: include/registration-functions.php:1507
+#: include/registration-functions.php:1508
 msgid "This email already exists. Please login or enter a different email."
 msgstr ""
 
-#: include/registration-functions.php:1524
+#: include/registration-functions.php:1525
 msgid "Username already taken."
 msgstr ""
 
-#: include/registration-functions.php:1814
+#: include/registration-functions.php:1815
 msgid "No user was returned."
 msgstr ""
 
 #. translators: %s: site name
-#: include/registration-functions.php:1848
+#: include/registration-functions.php:1849
 #, php-format
 msgid "A subscriber paid but their account could not be created on %s"
 msgstr ""
 
-#: include/registration-functions.php:1850
+#: include/registration-functions.php:1851
 msgid "A reader completed a payment, but WordPress refused to create their account, so they cannot log in."
 msgstr ""
 
-#: include/registration-functions.php:1852
+#: include/registration-functions.php:1853
 msgid "Email:"
 msgstr ""
 
-#: include/registration-functions.php:1855
+#: include/registration-functions.php:1856
 msgid "Customer ID:"
 msgstr ""
 
-#: include/registration-functions.php:1858
+#: include/registration-functions.php:1859
 msgid "Reason:"
 msgstr ""
 
-#: include/registration-functions.php:1860
+#: include/registration-functions.php:1861
 msgid "Add them under Leaky Paywall > Subscribers > Add Subscriber, using the customer ID above so their renewals stay linked. If this keeps happening, another plugin or your host is blocking new accounts."
 msgstr ""
 

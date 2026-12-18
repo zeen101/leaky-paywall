@@ -3,7 +3,7 @@ Contributors: zeen101, layotte, pericson, endocreative
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.3.12
+Stable tag: 5.3.13
 Tags: paywall, metered paywall, subscription plugin, membership, content restriction
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -188,6 +188,11 @@ It's our name for the wall that asks for an email address before the next articl
 
 == Changelog ==
 
+= 5.3.13 =
+* Security: Improved validation of the payment method on the registration form.
+* Fix: An invalid payment method on the registration form shows an error instead of a critical error.
+* Fix: Browser autofill no longer fills the Stripe key fields on the Payments settings page.
+
 = 5.3.12 =
 * Fix: On sites using the JavaScript restriction method, articles no longer stay blank when the access check can't run. If the check doesn't respond in time, the article shows. If the check's script is blocked entirely, readers see a notice and the subscribe prompt instead of an empty page.
 * Fix: On iPhone, the List Builder form's buttons no longer sit hidden behind Safari's toolbar.
@@ -212,23 +217,6 @@ It's our name for the wall that asks for an email address before the next articl
 * Fix: Successful recurring Stripe signups no longer log a "no incomplete user found" error in the debug log.
 * Security: Improved how paywalled content is protected when posts are read through WordPress abilities.
 * Developer: New leaky_paywall_send_renewal_reminder filter to skip the renewal reminder for a subscriber. Gift Subscriptions 3.3.6 uses it so gift readers don't get two reminders.
-
-= 5.3.9 =
-* New: The account page upgrade prompt can be turned off under Settings > General.
-* Fix: List Builder's sign-up form now stays on screen on shorter laptop screens and phones. Previously the Continue button could fall below the bottom of the screen, leaving readers on a blocked page with no visible form.
-* Fix: Connecting Stripe Connect no longer overwrites a site's own live Stripe keys, and Disconnect no longer clears them. The "You do not have access to the account" error now offers a Disconnect link.
-* Fix: Reactivating or reinstalling Leaky Paywall on a configured site no longer restarts the setup wizard.
-* Fix: One-time Stripe purchases no longer ask readers to allow future charges to their card.
-* Fix: PayPal Standard checkouts no longer get refused for a reused invoice ID on accounts that block repeat invoices.
-* Fix: Adding a level or editing restrictions no longer stalls on sites with very large numbers of tags or categories. Taxonomies with more than 500 terms show a notice instead of the full list, and the chosen taxonomy is now saved after changing the post type.
-* Security: The AI Assistants setting is now enforced for every connector, so Leaky Paywall's abilities can't run while it is off.
-* Improvement: Developers can change the List Builder upgrade panel's HTML and classes with the new lp_list_builder_upgrade_panel_html and lp_list_builder_upgrade_panel_classes filters.
-
-= 5.3.8 =
-* New: the subscriber page has a "View in Insights" link that opens the subscriber in Leaky Paywall Insights.
-
-= 5.3.7 =
-* Fix: payment events from Stripe and PayPal not reaching Insights since 5.3.0.
 
 For older changelog entries, please see the [changelog.txt file](https://plugins.svn.wordpress.org/leaky-paywall/trunk/changelog.txt) delivered with the plugin.
 
