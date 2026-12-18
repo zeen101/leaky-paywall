@@ -100,13 +100,56 @@ function leaky_paywall_send_to_gateway( $gateway, $subscription_data ) {
 
 	}
 
-	$gateways = new Leaky_Paywall_Payment_Gateways();
-	$gateway  = $gateways->get_gateway( $gateway );
+	// The gateway name comes from the form, so only a gateway the site has
+	// enabled for this level may take the signup. Without this, a forged
+	// payment_method=manual created an active paid subscription on a site that
+	// doesn't offer Manual Payment, with no payment taken.
+	$level_id = isset( $subscription_data['level_id'] ) ? $subscription_data['level_id'] : '';
 
-	$gateway = new $gateway['class']( $subscription_data );
+	if ( ! leaky_paywall_is_gateway_enabled_for_level( $gateway, $level_id ) ) {
+		leaky_paywall_log_error( 'gateway ' . $gateway . ', level ' . $level_id, 'lp error - registration with a payment method that is not enabled' );
+		leaky_paywall_errors()->add(
+			'invalid_gateway',
+			__( 'This payment method is not available. Please choose another one.', 'leaky-paywall' ),
+			'register'
+		);
+		return array();
+	}
+
+	$gateways      = new Leaky_Paywall_Payment_Gateways();
+	$gateway_class = $gateways->get_gateway( $gateway );
+
+	if ( empty( $gateway_class['class'] ) || ! class_exists( $gateway_class['class'] ) ) {
+		leaky_paywall_errors()->add(
+			'invalid_gateway',
+			__( 'This payment method is not available. Please choose another one.', 'leaky-paywall' ),
+			'register'
+		);
+		return array();
+	}
+
+	$gateway = new $gateway_class['class']( $subscription_data );
 
 	return $gateway->process_signup();
 
+}
+
+/**
+ * Whether a gateway may take a signup for a level: the site has it enabled,
+ * after the per-level leaky_paywall_enabled_gateways filter.
+ *
+ * @since 5.3.13
+ *
+ * @param string     $gateway  Gateway slug, as submitted.
+ * @param int|string $level_id The level id.
+ * @return bool
+ */
+function leaky_paywall_is_gateway_enabled_for_level( $gateway, $level_id = '' ) {
+	if ( ! is_string( $gateway ) || '' === $gateway ) {
+		return false;
+	}
+
+	return array_key_exists( $gateway, (array) leaky_paywall_get_enabled_payment_gateways( $level_id ) );
 }
 
 /**

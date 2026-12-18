@@ -48,6 +48,13 @@ class Leaky_Paywall_Payment_Gateway_Manual extends Leaky_Paywall_Payment_Gateway
 			);
 		}
 
+		// Manual Payment marks the subscription active without taking a
+		// payment, so it may only run where the site offers it.
+		if ( ! leaky_paywall_is_gateway_enabled_for_level( 'manual', $this->level_id ) ) {
+			$this->add_error( 'invalid_gateway', __( 'This payment method is not available. Please choose another one.', 'leaky-paywall' ) );
+			return array();
+		}
+
 		return array(
 			'level_id'          => $this->level_id,
 			'subscriber_id'     => '',
